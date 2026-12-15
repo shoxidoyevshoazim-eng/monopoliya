@@ -230,7 +230,7 @@ p,li{font-size:34px;line-height:1.35}
 
 /* video */
 #s4{position:absolute;inset:0;z-index:30;background:#000;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
-#s4.act{opacity:1;visibility:visible;transition:opacity 1.2s,visibility 0s}
+#s4.act{opacity:1;visibility:visible;transition:opacity 2.4s ease,visibility 0s}
 #s4 video{width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
 
 /* UI */
@@ -242,6 +242,10 @@ p,li{font-size:34px;line-height:1.35}
 #prev,#next{position:static;left:auto;right:auto}
 #bar{position:absolute;right:26px;bottom:14px;z-index:41;display:flex;gap:10px;padding:8px 12px;border-radius:40px;background:rgba(10,8,14,.62);border:1px solid rgba(227,181,91,.35);opacity:.6;transition:opacity .3s}
 #bar:hover{opacity:1}
+#pick{position:absolute;left:24px;top:16px;z-index:42;font:600 20px Manrope,sans-serif;color:#f3d891;background:rgba(10,8,14,.7);border:1px solid rgba(227,181,91,.5);border-radius:30px;padding:10px 20px;cursor:pointer;opacity:.75;transition:opacity .3s}
+#pick:hover{opacity:1}#pick b{margin-left:8px;color:#fff;background:#8a1c2c;border-radius:12px;padding:2px 10px;font-size:18px}
+#pick.ok b{background:#1f7a44}
+#stage.vplay #pick{opacity:0!important;pointer-events:none}#stage.vplay.ui #pick{opacity:.8!important;pointer-events:auto}
 #bar button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(227,181,91,.55);background:rgba(0,0,0,.45);color:#f3d891;font:700 26px Manrope,sans-serif;cursor:pointer;opacity:1;position:static;transition:background .2s,transform .2s}
 #bar button:hover{background:rgba(227,181,91,.28);transform:scale(1.1)}
 #bar #bplay{background:linear-gradient(180deg,#f6d98f,#c8963a);color:#1a1020;border:0}
@@ -400,6 +404,8 @@ p,li{font-size:34px;line-height:1.35}
 
  <div id="clip"><video id="clipv" playsinline></video><span>Yopish: istalgan tugma · Esc</span><b id="clipmsg"></b></div>
  <div id="cnt"></div>
+ <button id="pick" title="Videolarni shu kompyuterdan tanlash — internet kerak bo‘lmaydi">📁 Videolarni tanlash <b id="pickst">0/4</b></button>
+ <input type="file" id="pickf" accept="video/*" multiple hidden>
  <div id="bar">
   <button id="bfirst" title="Boshiga (Home)">⏮</button>
   <button id="prev" title="Orqaga (←)">‹</button>
@@ -581,7 +587,7 @@ function closeClip(){clipv.onerror=null;clipv.onended=null;clip.classList.remove
 function playAudioOnly(p){const a=auds[p.dataset.snd];stopAudio();a.play().catch(()=>{});p.classList.add('play');a.onended=()=>p.classList.remove('play')}
 document.querySelectorAll('.poster').forEach(p=>p.addEventListener('click',()=>{
  if(seq)return;stopAudio();
- const url='media/'+p.dataset.snd+'.mp4',msg=document.getElementById('clipmsg');let tried=false;
+ const url=vsrc(p.dataset.snd),msg=document.getElementById('clipmsg');let tried=false;
  msg.textContent='Yuklanmoqda…';
  clipv.onplaying=()=>{msg.textContent=''};
  clipv.onended=closeClip;
@@ -630,56 +636,100 @@ function setBg(n){
 }
 
 vid.addEventListener('click',()=>vid.paused?vid.play():vid.pause());
+vid.addEventListener('ended',()=>{setTimeout(()=>{if(cur===4)go(5)},2200)});   // kirish videosi tugagach 5-slaydga o‘zi o‘tadi
 
+/* ---------- videolarni shu kompyuterdan tanlash (internet faqat sahifa uchun kerak) ---------- */
+const LOCAL={};
+const vsrc=n=>LOCAL[n]||('media/'+n+'.mp4');
+(function(){
+ const pick=document.getElementById('pick'),inp=document.getElementById('pickf'),st=document.getElementById('pickst');
+ const KEYS=['kirish','madagaskar','uyda','qish'];
+ const refresh=()=>{const n=KEYS.filter(k=>LOCAL[k]).length;st.textContent=n+'/4';pick.classList.toggle('ok',n===4);
+  pick.title=n===4?'Hamma video kompyuterdan o‘qiladi':'Yetishmaydi: '+KEYS.filter(k=>!LOCAL[k]).join(', ')};
+ pick.addEventListener('click',e=>{e.stopPropagation();inp.click()});
+ inp.addEventListener('change',()=>{
+  for(const f of inp.files){const nm=f.name.toLowerCase();const k=KEYS.find(x=>nm.includes(x))||(nm.includes('yolg')?'uyda':nm.includes('sonata')?'qish':null);
+   if(k){if(LOCAL[k])URL.revokeObjectURL(LOCAL[k]);LOCAL[k]=URL.createObjectURL(f)}}
+  if(LOCAL.kirish){vid.src=LOCAL.kirish;vid.load()}
+  Object.keys(preV).forEach(k=>{if(LOCAL[k]){preV[k].removeAttribute('src');preV[k].load();delete preV[k]}});
+  refresh();inp.value='';
+ });
+ refresh();
+})();
 /* ---------- ketma-ket film namoyishi ---------- */
-/* qotmaslik uchun: film paytida og‘ir effektlar (chang, donadorlik, yorug‘lik titrashi) o‘chadi */
-(function(){const s=document.createElement('style');s.textContent='#stage.lite #dust,#stage.lite .grain{display:none!important}#stage.lite *{animation-play-state:paused!important}#stage.lite .screen{filter:none!important;will-change:auto}.zc{will-change:left,top,width,height}';document.head.appendChild(s)})();
+(function(){const s=document.createElement('style');s.textContent=`
+#stage.lite #dust,#stage.lite .grain{display:none!important}
+#stage.lite *{animation-play-state:paused!important}
+#stage.lite .screen{filter:none!important}
+#stage.playing>*:not(#clip):not(#bar){visibility:hidden!important}
+#stage.vplay #bar,#stage.vplay #cnt{opacity:0!important;pointer-events:none;transition:opacity .5s}
+#stage.vplay.ui #bar{opacity:.9!important;pointer-events:auto}
+#stage.vplay:not(.ui),#stage.vplay:not(.ui) *{cursor:none!important}
+.poster.zc{position:absolute!important;left:0!important;top:0!important;width:1920px!important;height:1080px!important;margin:0!important;border-radius:0!important;padding:70px 110px 80px!important;z-index:34;pointer-events:none;animation:none!important;transition:none!important;transform:none!important;opacity:0;will-change:clip-path,opacity}
+.zc .eq{display:none!important}
+.zc .pt{font-size:130px!important;letter-spacing:.06em;transition:none!important}
+.zc .num{font-size:340px!important;transition:none!important}
+.zc .pg{font-size:42px!important;letter-spacing:.4em;transition:none!important}`;document.head.appendChild(s)})();
 /* filmlarni oldindan yuklab qo‘yish (2-slaydga kelganda) — boshlanishda qotmaydi */
-const preV={};function preloadFilms(){['madagaskar','uyda','qish'].forEach(n=>{if(preV[n])return;const v=document.createElement('video');v.preload='auto';v.muted=true;v.src='media/'+n+'.mp4';preV[n]=v;v.load()})}
-let seq=null,seqDone=false;
+const preV={};function preloadFilms(){['madagaskar','uyda','qish'].forEach(n=>{if(preV[n]||LOCAL[n])return;const v=document.createElement('video');v.preload='auto';v.muted=true;v.src=vsrc(n);preV[n]=v;v.load()})}
+let seq=null,seqDone=false,uiT=null,introT=null;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const stScale=()=>{const m=/scale\(([\d.]+)\)/.exec(stage.style.transform);return m?+m[1]:1};
 function rectIn(el){const s=stScale(),sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:(r.left-sr.left)/s,y:(r.top-sr.top)/s,w:r.width/s,h:r.height/s}}
-function setBox(el,b){for(const [k,v] of [['left',b.x],['top',b.y],['width',b.w],['height',b.h]])el.style.setProperty(k,v+'px','important')}
-const waitMs=ms=>new Promise(r=>{const t=setTimeout(r,ms);seq.skip=()=>{clearTimeout(t);r()}});
+const waitMs=ms=>new Promise(r=>{if(seq.cancel)return r();const t=setTimeout(r,ms);seq.skip=()=>{clearTimeout(t);r()}});
+/* silliq animatsiya (GPU): tugashini kutadi; o‘tkazib yuborilsa darhol oxiriga o‘tadi */
+function anim(el,kf,ms){return new Promise(res=>{if(seq.cancel)return res();const a=el.animate(kf,{duration:ms,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});seq.skip=()=>a.finish();a.onfinish=()=>res();a.oncancel=()=>res()})}
 async function playFilm(p){
  const snd=p.dataset.snd,R=rectIn(p);
  const c=p.cloneNode(true);c.classList.remove('play');c.classList.add('zc');c.removeAttribute('style');
- setBox(c,R);stage.appendChild(c);p.style.visibility='hidden';
- void c.offsetWidth;
- c.classList.add('full');setBox(c,{x:0,y:0,w:1920,h:1080});       // afisha kattalashib sahnaga aylanadi
- await waitMs(3600);                                                  // sekin kattalashadi, keyin biroz to‘xtab turadi
+ stage.appendChild(c);
+ const small=`inset(${R.y}px ${1920-R.x-R.w}px ${1080-R.y-R.h}px ${R.x}px round 10px)`,big='inset(0px 0px 0px 0px round 0px)';
+ /* 1) afisha sekin kattalashib, rangi butun sahnaga aylanadi */
+ await anim(c,[{clipPath:small,opacity:0},{opacity:1,offset:.3},{clipPath:big,opacity:1}],2800);
+ await waitMs(1000);
  if(!seq.cancel){
-  const how=await new Promise(res=>{                                // film boshlanadi
+  /* 2) film sekin paydo bo‘ladi (butun ekran) */
+  stage.classList.remove('ui');stage.classList.add('vplay');
+  const how=await new Promise(res=>{
    let fin=false;const f=m=>{if(!fin){fin=true;res(m)}};
    seq.skip=()=>f('skip');
-   clipv.onended=()=>f('end');clipv.onerror=()=>f('err');
-   const msg=document.getElementById('clipmsg');msg.textContent='Yuklanmoqda…';clipv.onplaying=()=>{msg.textContent=''};
+   const msg=document.getElementById('clipmsg');msg.textContent='Yuklanmoqda…';
+   clipv.onended=()=>f('end');clipv.onplaying=()=>{msg.textContent=''};
    clipv.onerror=()=>{msg.textContent='Video topilmadi: media/'+snd+'.mp4 — musiqa chalinadi';setTimeout(()=>f('err'),1800)};
-   clipv.controls=false;clipv.muted=false;clipv.src='media/'+snd+'.mp4';
+   clipv.controls=false;clipv.muted=false;clipv.src=vsrc(snd);
    clip.style.transition='none';clip.style.opacity=0;clip.classList.add('on');void clip.offsetWidth;
-   clip.style.transition='opacity 1.6s ease';clip.style.opacity=1;                 // darhol ko‘rinadi (yuklanayotgan bo‘lsa ham)
-   clipv.play().catch(()=>{clipv.muted=true;clipv.play().catch(()=>f('err'))});   // ovozli ochilmasa — ovozsiz urinib ko‘radi
+   clip.style.transition='opacity 1.8s ease';clip.style.opacity=1;
+   setTimeout(()=>{if(!fin)stage.classList.add('playing')},1900);          // film paytida orqadagi hamma narsa o‘chadi — qotmaydi
+   clipv.play().catch(()=>{clipv.muted=true;clipv.play().catch(()=>f('err'))});
   });
-  clip.style.transition='opacity 1.6s ease';clip.style.opacity=0;await sleep(1700);
+  /* 3) film sekin so‘nadi */
+  stage.classList.remove('playing');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  clip.style.transition='opacity 1.8s ease';clip.style.opacity=0;await sleep(1900);
   closeClip();clip.style.opacity='';clip.style.transition='';
-  if(how==='err'&&!seq.cancel){                                     // video yo‘q bo‘lsa — soundtrek sahnada
+  if(how==='err'&&!seq.cancel){                                         // video yo‘q bo‘lsa — soundtrek sahnada
    const a=auds[snd];a.currentTime=0;a.play().catch(()=>{});
    await new Promise(res=>{seq.skip=res;a.onended=res;setTimeout(res,14500)});a.pause();
   }
+  stage.classList.remove('vplay','ui');
+  await waitMs(600);
  }
- c.classList.remove('full');setBox(c,R);await sleep(2600);          // kichrayib joyiga qaytadi
- c.remove();p.style.visibility='';
+ /* 4) sahna sekin kichrayib afisha joyiga qaytadi */
+ await anim(c,[{clipPath:big,opacity:1},{opacity:1,offset:.7},{clipPath:small,opacity:0}],2800);
+ c.remove();
 }
 async function runSeq(){
  if(seq)return;seq={cancel:false,skip:null};stopAudio();stage.classList.add('lite');
- const btn=document.getElementById('playall'),ps=[...document.querySelectorAll('.poster')];
+ const btn=document.getElementById('playall'),ps=[...document.querySelectorAll('.poster:not(.zc)')];
  btn.style.visibility='hidden';
- try{for(const p of ps){if(seq.cancel)break;await playFilm(p);if(!seq.cancel)await sleep(1200)}}catch(e){console.error(e)}
- document.querySelectorAll('.zc').forEach(z=>z.remove());ps.forEach(p=>p.style.visibility='');
- closeClip();stopAudio();btn.style.visibility='';seq=null;seqDone=true;stage.classList.remove('lite');
+ try{for(const p of ps){if(seq.cancel)break;await playFilm(p);if(!seq.cancel)await waitMs(1100)}}catch(e){console.error(e)}
+ const cancelled=seq.cancel;
+ document.querySelectorAll('.zc').forEach(z=>z.remove());
+ closeClip();stopAudio();btn.style.visibility='';seq=null;seqDone=true;stage.classList.remove('lite','playing','vplay','ui');
+ if(!cancelled){await sleep(900);if(cur===2)go(3)}          // filmlar tugagach keyingi slaydga o‘zi o‘tadi
 }
 document.getElementById('playall').addEventListener('click',runSeq);
+/* film paytida tugmalar ko‘rinmaydi — sichqoncha qimirlasa 2,5 soniyaga chiqadi */
+addEventListener('mousemove',()=>{if(!stage.classList.contains('vplay'))return;stage.classList.add('ui');clearTimeout(uiT);uiT=setTimeout(()=>stage.classList.remove('ui'),2500)});
 const LAST=14;let cur=-1;
 function go(n){
  n=Math.max(0,Math.min(LAST,n));if(n===cur)return;
@@ -687,7 +737,8 @@ function go(n){
  if(seq){seq.cancel=true;seq.skip&&seq.skip()}
  stopAudio();closeClip();cur=n;setBg(n);
  slides.forEach((s,i)=>s.classList.toggle('act',i===n-1));
- if(n===4){vid.currentTime=0;vid.play().catch(()=>{})}else{vid.pause()}
+ clearTimeout(introT);stg.classList.toggle('vplay',n===4);stg.classList.remove('ui');
+ if(n===4){vid.currentTime=0;introT=setTimeout(()=>{if(cur===4)vid.play().catch(()=>{})},1600)}else{vid.pause()}   // video sekin paydo bo‘ladi, keyin boshlanadi
  const closed=(n===0||n===LAST);
  stg.classList.toggle('open',!closed);
  stg.classList.toggle('show-emb',closed);
