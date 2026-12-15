@@ -273,6 +273,11 @@ p,li{font-size:34px;line-height:1.35}
 #pick{position:absolute;left:24px;top:16px;z-index:42;font:600 20px Manrope,sans-serif;color:#f3d891;background:rgba(10,8,14,.7);border:1px solid rgba(227,181,91,.5);border-radius:30px;padding:10px 20px;cursor:pointer;opacity:.75;transition:opacity .3s}
 #pick:hover{opacity:1}#pick b{margin-left:8px;color:#fff;background:#8a1c2c;border-radius:12px;padding:2px 10px;font-size:18px}
 #pick.ok b{background:#1f7a44}
+/* kino pardasi: Rahmatdan keyin yopiladi */
+.cur{position:absolute;top:0;width:51%;height:100%;z-index:37;pointer-events:none;transition:transform 3.8s cubic-bezier(.55,0,.25,1);will-change:transform;background:repeating-linear-gradient(90deg,rgba(0,0,0,.42) 0,rgba(255,150,150,.12) 16px,rgba(0,0,0,.34) 34px,rgba(0,0,0,0) 56px),linear-gradient(90deg,#3d060e,#8f1727 45%,#a31c30 55%,#3d060e),#6b0d1a;box-shadow:inset 0 120px 120px -60px rgba(0,0,0,.85),inset 0 -140px 140px -80px rgba(0,0,0,.8)}
+.cur.cl{left:0;transform:translateX(-101%);border-right:6px solid #e3b55b}
+.cur.cr{right:0;transform:translateX(101%);border-left:6px solid #e3b55b}
+#stage.curclose .cur{transform:none}
 /* asboblar (yuqoridagi tugma, pastdagi panel, slayd raqami) — ishlatilmasa ko‘rinmaydi; sichqoncha qimirlasa 2,5 soniyaga chiqadi */
 #stage:not(.ui) #pick,#stage:not(.ui) #bar,#stage:not(.ui) #cnt{opacity:0!important;pointer-events:none}
 #stage.ui #pick{opacity:.85!important;pointer-events:auto}
@@ -307,7 +312,6 @@ p,li{font-size:34px;line-height:1.35}
   <!-- 2 -->
   <section class="slide c" id="s2">
    <h2 data-a>Qaysi filmni ko‘ramiz?</h2>
-   <p class="hint" data-a>Filmlar ketma-ket ko‘rsatiladi — ▶ tugmasi yoki pult</p>
    <div class="posters">
     <div class="pw" data-a><div class="poster p1" data-snd="madagaskar"><div class="num">1</div><div><div class="pt">MADAGASKAR</div><div class="pg">MULTFILM</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <div class="pw" data-a><div class="poster p2" data-snd="uyda"><div class="num">2</div><div><div class="pt">UYDA<br>YOLG‘IZ</div><div class="pg">FILM</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
@@ -438,10 +442,11 @@ p,li{font-size:34px;line-height:1.35}
  <!-- video -->
  <section id="s4"><video id="vid" src="media/kirish.mp4" preload="auto" playsinline></video></section>
 
- <div id="clip"><video id="clipv" playsinline></video><span>Yopish: istalgan tugma · Esc</span><b id="clipmsg"></b></div>
+ <div id="clip"><video id="clipv" playsinline></video><b id="clipmsg"></b></div>
  <div id="cnt"></div>
  <button id="pick" title="Videolarni shu kompyuterdan tanlash — internet kerak bo‘lmaydi">📁 Videolarni tanlash <b id="pickst">0/4</b></button>
  <input type="file" id="pickf" accept="video/*" multiple hidden>
+ <div class="cur cl"></div><div class="cur cr"></div>
  <div id="bar">
   <button id="bfirst" title="Boshiga (Home)">⏮</button>
   <button id="prev" title="Orqaga (←)">‹</button>
@@ -680,7 +685,7 @@ const vsrc=n=>LOCAL[n]||('media/'+n+'.mp4');
 (function(){
  const pick=document.getElementById('pick'),inp=document.getElementById('pickf'),st=document.getElementById('pickst');
  const KEYS=['kirish','madagaskar','uyda','qish'];
- const refresh=()=>{const n=KEYS.filter(k=>LOCAL[k]).length;st.textContent=n+'/4';pick.classList.toggle('ok',n===4);
+ const refresh=()=>{const n=KEYS.filter(k=>LOCAL[k]).length;st.textContent=n+'/4';pick.classList.toggle('ok',n===4);pick.style.display=(n===4)?'none':'';
   pick.title=n===4?'Hamma video kompyuterdan o‘qiladi':'Yetishmaydi: '+KEYS.filter(k=>!LOCAL[k]).join(', ')};
  pick.addEventListener('click',e=>{e.stopPropagation();inp.click()});
  inp.addEventListener('change',()=>{
@@ -708,7 +713,7 @@ const vsrc=n=>LOCAL[n]||('media/'+n+'.mp4');
 .zc .pg{font-size:42px!important;letter-spacing:.4em;transition:none!important}`;document.head.appendChild(s)})();
 /* filmlarni oldindan yuklab qo‘yish (2-slaydga kelganda) — boshlanishda qotmaydi */
 const preV={};function preloadFilms(){['madagaskar','uyda','qish'].forEach(n=>{if(preV[n]||LOCAL[n])return;const v=document.createElement('video');v.preload='auto';v.muted=true;v.src=vsrc(n);preV[n]=v;v.load()})}
-let seq=null,seqDone=false,uiT=null,introT=null;
+let seq=null,seqDone=false,uiT=null,introT=null,curT=null;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const stScale=()=>{const m=/scale\(([\d.]+)\)/.exec(stage.style.transform);return m?+m[1]:1};
 function rectIn(el){const s=stScale(),sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:(r.left-sr.left)/s,y:(r.top-sr.top)/s,w:r.width/s,h:r.height/s}}
@@ -776,6 +781,7 @@ function go(n){
  stopAudio();closeClip();cur=n;setBg(n);
  slides.forEach((s,i)=>s.classList.toggle('act',i===n-1));
  clearTimeout(introT);stg.classList.toggle('vplay',n===4);
+ clearTimeout(curT);stg.classList.remove('curclose');if(n===LAST)curT=setTimeout(()=>stg.classList.add('curclose'),8500);   // Rahmatdan keyin kino pardasi yopiladi
  if(n!==4&&!seq){stg.classList.remove('playing','lite')}
  if(n===4){stg.classList.add('lite');vid.currentTime=0;introT=setTimeout(()=>{if(cur===4){stg.classList.add('playing');vid.play().catch(()=>{})}},2500)}else{vid.pause()}   // ekran to‘liq paydo bo‘ladi, orqa fon o‘chadi (qotmaydi), keyin video boshlanadi   // video sekin paydo bo‘ladi, keyin boshlanadi
  const closed=(n===0||n===LAST);
@@ -795,7 +801,7 @@ document.getElementById('bfirst').onclick=()=>go(0);
 document.getElementById('blast').onclick=()=>go(LAST);
 document.getElementById('bfs').onclick=toggleFs;
 bplay.onclick=()=>{if(cur===2)runSeq()};
-const next=()=>{if(seq)return;if(cur===2&&!seqDone){runSeq();return}go(cur+1)},prev=()=>{if(seq)return;go(cur===5?3:cur-1)};   // orqaga qaytganda kirish videosi qayta boshlanmaydi: 5 → 3
+const next=()=>{if(seq)return;if(cur===LAST){clearTimeout(curT);stage.classList.add('curclose');return}if(cur===2&&!seqDone){runSeq();return}go(cur+1)},prev=()=>{if(seq)return;go(cur===5?3:cur-1)};   // orqaga qaytganda kirish videosi qayta boshlanmaydi: 5 → 3
 addEventListener('keydown',e=>{
  const k=e.key;
  if(seq){e.preventDefault();if(k==='Escape'){seq.cancel=true;seqDone=true}seq.skip&&seq.skip();return}
