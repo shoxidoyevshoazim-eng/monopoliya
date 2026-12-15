@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>SHO STUDIYA · Monopoliya</title>
-<meta name="claude:search" content="Cinematic slide presentation set in a luxury movie theater: red velvet curtains, a glowing screen, film posters, an intro video, and slides explaining monopoly pricing with a ticket-price table and a demand, marginal revenue and marginal cost chart. Navigate with arrow keys or a presentation clicker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="media/fonts/fonts.css">
 <style>
@@ -34,6 +33,17 @@ html,body{height:100%;background:#000;overflow:hidden;color:var(--txt);font-fami
 .img .screen{clip-path:polygon(0 0,100% 186px,100% 791px,0 100%);border:0;border-radius:2px;background:radial-gradient(ellipse at 50% 35%,rgba(34,24,42,.93),rgba(12,9,18,.95));box-shadow:0 0 60px rgba(255,236,205,.25)}
 #seats{display:none}
 .img .vig{background:linear-gradient(180deg,transparent 84%,rgba(0,0,0,.92) 97%),radial-gradient(ellipse 85% 85% at 50% 45%,transparent 60%,rgba(0,0,0,.55) 100%)}
+/* ===== FILMLAR KETMA-KET: afisha kattalashib sahnaga aylanadi ===== */
+#playall{margin-top:22px;font:700 28px Cinzel,Georgia,serif;letter-spacing:.2em;color:#1a1020;background:linear-gradient(180deg,#f6d98f,#c8963a);border:0;border-radius:50px;padding:16px 46px;cursor:pointer;box-shadow:0 0 40px rgba(227,181,91,.5);animation:ppulse 2.2s ease-in-out infinite}
+#playall:hover{filter:brightness(1.1)}
+@keyframes ppulse{50%{box-shadow:0 0 70px rgba(227,181,91,.9)}}
+.zc{position:absolute!important;z-index:34;margin:0!important;pointer-events:none;animation:none!important;
+ transition:left 1.3s cubic-bezier(.65,0,.25,1),top 1.3s cubic-bezier(.65,0,.25,1),width 1.3s cubic-bezier(.65,0,.25,1),height 1.3s cubic-bezier(.65,0,.25,1),border-radius 1.3s,padding 1.3s}
+.zc .pt,.zc .num,.zc .pg{transition:font-size 1.3s,letter-spacing 1.3s}
+.zc.full{border-radius:0!important;padding:70px 110px 80px!important}
+.zc.full .pt{font-size:130px!important;letter-spacing:.06em}
+.zc.full .num{font-size:340px!important}
+.zc.full .pg{font-size:42px!important;letter-spacing:.4em}
 /* ===== SHRIFTLAR: avvalgi ishlaringizdagi (Sho Studiya) uslub: Cinzel + Cormorant + Manrope + Pinyon Script ===== */
 body{font-family:Manrope,Inter,"Segoe UI",system-ui,sans-serif}
 h1,h2,.emblem .e1,.poster .pt,.poster .num,.master,.col h3,#cnt{font-family:Cinzel,"Cormorant Garamond",Georgia,serif!important}
@@ -228,7 +238,13 @@ p,li{font-size:34px;line-height:1.35}
  color:var(--gold);font-size:30px;cursor:pointer;opacity:.0;transition:opacity .3s}
 .nb{position:absolute;bottom:18px;z-index:41;width:64px;height:64px;border-radius:50%;border:1px solid rgba(227,181,91,.5);background:rgba(0,0,0,.5);color:var(--gold);font-size:30px;cursor:pointer;opacity:.18;transition:opacity .3s}
 .nb:hover{opacity:1}
-#prev{left:30px}#next{right:30px}
+#prev,#next{position:static;left:auto;right:auto}
+#bar{position:absolute;right:26px;bottom:14px;z-index:41;display:flex;gap:10px;padding:8px 12px;border-radius:40px;background:rgba(10,8,14,.62);border:1px solid rgba(227,181,91,.35);opacity:.6;transition:opacity .3s}
+#bar:hover{opacity:1}
+#bar button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(227,181,91,.55);background:rgba(0,0,0,.45);color:#f3d891;font:700 26px Manrope,sans-serif;cursor:pointer;opacity:1;position:static;transition:background .2s,transform .2s}
+#bar button:hover{background:rgba(227,181,91,.28);transform:scale(1.1)}
+#bar #bplay{background:linear-gradient(180deg,#f6d98f,#c8963a);color:#1a1020;border:0}
+#bar #bplay:hover{transform:scale(1.12)}
 #notes{position:fixed;left:0;right:0;bottom:0;z-index:99;background:rgba(10,8,14,.96);border-top:2px solid var(--gold);color:#f4f1ec;padding:16px 28px;font-size:20px;line-height:1.45;display:none}
 #notes.on{display:block}
 #notes b{color:var(--gold)}
@@ -253,12 +269,13 @@ p,li{font-size:34px;line-height:1.35}
   <!-- 2 -->
   <section class="slide c" id="s2">
    <h2 data-a>Qaysi filmni ko‘ramiz?</h2>
-   <p class="hint" data-a>Afishani bosing — film boshlanadi</p>
+   <p class="hint" data-a>Filmlar ketma-ket ko‘rsatiladi — ▶ tugmasi yoki pult</p>
    <div class="posters">
     <div class="pw" data-a><div class="poster p1" data-snd="madagaskar"><div class="num">1</div><div><div class="pt">MADAGASKAR</div><div class="pg">MULTFILM</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <div class="pw" data-a><div class="poster p2" data-snd="uyda"><div class="num">2</div><div><div class="pt">UYDA<br>YOLG‘IZ</div><div class="pg">FILM</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <div class="pw" data-a><div class="poster p3" data-snd="qish"><div class="num">3</div><div><div class="pt">QISH<br>SONATASI</div><div class="pg">KOREYS SERIALI</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
    </div>
+   <div style="margin-top:22px" data-a><button id="playall">▶ FILMLARNI BOSHLASH</button></div>
   </section>
   <!-- 3 -->
   <section class="slide c" id="s3">
@@ -382,8 +399,14 @@ p,li{font-size:34px;line-height:1.35}
 
  <div id="clip"><video id="clipv" playsinline></video><span>Yopish: istalgan tugma · Esc</span><b id="clipmsg"></b></div>
  <div id="cnt"></div>
- <button class="nb" id="prev" title="Orqaga">‹</button>
- <button class="nb" id="next" title="Oldinga">›</button>
+ <div id="bar">
+  <button id="bfirst" title="Boshiga (Home)">⏮</button>
+  <button id="prev" title="Orqaga (←)">‹</button>
+  <button id="bplay" title="Filmlarni boshlash (P)">▶</button>
+  <button id="next" title="Oldinga (→)">›</button>
+  <button id="blast" title="Oxiriga (End)">⏭</button>
+  <button id="bfs" title="To‘liq ekran (F)">⛶</button>
+ </div>
  <div class="L grain"></div>
 </div>
 
@@ -532,7 +555,7 @@ document.getElementById('ch10').innerHTML=chart({mr:true,mono:true,comp:true});
 const NOTES={
  0:'Pardalar yopiq. Boshlash uchun bosing — pardalar ochiladi.',
  1:'<b>Kirish.</b> «Sho Studiya kino zaliga xush kelibsiz! Bugun birga kino tanlaymiz.»',
- 2:'<b>Ovoz berish.</b> Afishani bosing — soundtrek chalinadi (Madagaskar, Uyda yolg‘iz, Qish sonatasi). Kursdoshlar qo‘l ko‘tarib ovoz beradi.',
+ 2:'<b>Filmlar.</b> «▶ Filmlarni boshlash» yoki pult tugmasi: afishalar ketma-ket kattalashib sahnaga aylanadi va film boshlanadi (Madagaskar → Uyda yolg‘iz → Qish sonatasi). Pult: keyingi tugma — filmni o‘tkazib yuboradi, Esc — hammasini to‘xtatadi. Tugagach keyingi slaydga o‘tiladi.',
  3:'<b>Burilish.</b> «Lekin bu shahardagi yagona kino zal — meniki. Siz monopolist hududidasiz, filmni men tanlayman!» Keyin kirish videosi.',
  4:'<b>Kirish videosi</b> (1:14). Videoni bosib to‘xtatish/davom ettirish mumkin. Tugagach «MONOPOLIYA — Narxni kim belgilaydi?» turib qoladi.',
  5:'<b>Ta’rif.</b> Monopoliya — bozorda bitta sotuvchi. Yunoncha: monos — bitta, poleo — sotaman. Misol: shahardagi yagona kino zal.',
@@ -555,7 +578,7 @@ const clip=document.getElementById('clip'),clipv=document.getElementById('clipv'
 function closeClip(){clipv.onerror=null;clipv.onended=null;clip.classList.remove('on');clipv.pause();clipv.removeAttribute('src');try{clipv.load()}catch(e){}}
 function playAudioOnly(p){const a=auds[p.dataset.snd];stopAudio();a.play().catch(()=>{});p.classList.add('play');a.onended=()=>p.classList.remove('play')}
 document.querySelectorAll('.poster').forEach(p=>p.addEventListener('click',()=>{
- stopAudio();
+ if(seq)return;stopAudio();
  const url='media/'+p.dataset.snd+'.mp4',msg=document.getElementById('clipmsg');let tried=false;
  msg.textContent='Yuklanmoqda…';
  clipv.onplaying=()=>{msg.textContent=''};
@@ -568,7 +591,7 @@ document.querySelectorAll('.poster').forEach(p=>p.addEventListener('click',()=>{
  };
  clipv.controls=true;clipv.src=url;clip.classList.add('on');clipv.play().catch(()=>{});
 }));
-clip.addEventListener('click',closeClip);
+clip.addEventListener('click',()=>{if(seq){seq.skip&&seq.skip();return}closeClip()});
 /* fon rasmlari: media/bg1.jpg … bg13.jpg (har slayd uchun) yoki umumiy media/bg.jpg */
 const bgEl=document.getElementById('bg');
 /* ekran joyi rasm ichida (1344×756 koordinatada): [x0,y0,x1,y1] */
@@ -606,9 +629,52 @@ function setBg(n){
 
 vid.addEventListener('click',()=>vid.paused?vid.play():vid.pause());
 
+/* ---------- ketma-ket film namoyishi ---------- */
+let seq=null,seqDone=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const stScale=()=>{const m=/scale\(([\d.]+)\)/.exec(stage.style.transform);return m?+m[1]:1};
+function rectIn(el){const s=stScale(),sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:(r.left-sr.left)/s,y:(r.top-sr.top)/s,w:r.width/s,h:r.height/s}}
+function setBox(el,b){for(const [k,v] of [['left',b.x],['top',b.y],['width',b.w],['height',b.h]])el.style.setProperty(k,v+'px','important')}
+const waitMs=ms=>new Promise(r=>{const t=setTimeout(r,ms);seq.skip=()=>{clearTimeout(t);r()}});
+async function playFilm(p){
+ const snd=p.dataset.snd,R=rectIn(p);
+ const c=p.cloneNode(true);c.classList.remove('play');c.classList.add('zc');c.removeAttribute('style');
+ setBox(c,R);stage.appendChild(c);p.style.visibility='hidden';
+ void c.offsetWidth;
+ c.classList.add('full');setBox(c,{x:0,y:0,w:1920,h:1080});       // afisha kattalashib sahnaga aylanadi
+ await waitMs(2000);
+ if(!seq.cancel){
+  const how=await new Promise(res=>{                                // film boshlanadi
+   let fin=false;const f=m=>{if(!fin){fin=true;res(m)}};
+   seq.skip=()=>f('skip');
+   clipv.onended=()=>f('end');clipv.onerror=()=>f('err');
+   clipv.controls=false;clipv.src='media/'+snd+'.mp4';
+   clip.style.transition='none';clip.style.opacity=0;clip.classList.add('on');
+   clipv.play().then(()=>{clip.style.transition='opacity .9s';clip.style.opacity=1}).catch(()=>f('err'));
+  });
+  clip.style.transition='opacity .7s';clip.style.opacity=0;await sleep(700);
+  closeClip();clip.style.opacity='';clip.style.transition='';
+  if(how==='err'&&!seq.cancel){                                     // video yo‘q bo‘lsa — soundtrek sahnada
+   const a=auds[snd];a.currentTime=0;a.play().catch(()=>{});
+   await new Promise(res=>{seq.skip=res;a.onended=res;setTimeout(res,14500)});a.pause();
+  }
+ }
+ c.classList.remove('full');setBox(c,R);await sleep(1450);          // kichrayib joyiga qaytadi
+ c.remove();p.style.visibility='';
+}
+async function runSeq(){
+ if(seq)return;seq={cancel:false,skip:null};stopAudio();
+ const btn=document.getElementById('playall'),ps=[...document.querySelectorAll('.poster')];
+ btn.style.visibility='hidden';
+ try{for(const p of ps){if(seq.cancel)break;await playFilm(p);if(!seq.cancel)await sleep(700)}}catch(e){console.error(e)}
+ document.querySelectorAll('.zc').forEach(z=>z.remove());ps.forEach(p=>p.style.visibility='');
+ closeClip();stopAudio();btn.style.visibility='';seq=null;seqDone=true;
+}
+document.getElementById('playall').addEventListener('click',runSeq);
 const LAST=14;let cur=-1;
 function go(n){
  n=Math.max(0,Math.min(LAST,n));if(n===cur)return;
+ if(seq){seq.cancel=true;seq.skip&&seq.skip()}
  stopAudio();closeClip();cur=n;setBg(n);
  slides.forEach((s,i)=>s.classList.toggle('act',i===n-1));
  if(n===4){vid.currentTime=0;vid.play().catch(()=>{})}else{vid.pause()}
@@ -618,17 +684,27 @@ function go(n){
  if(closed){const e1=document.getElementById('e1');e2.textContent=n===0?'Boshlash uchun bosing  ▶':'Seans tugadi · SHO STUDIYA';e1.textContent=n===0?'SHO STUDIYA':'Rahmat!';e1.classList.toggle('script',n!==0)}
  cnt.textContent=(n>=1&&n<=13)?String(n).padStart(2,'0')+'  /  13':'';
  cnt.style.opacity=n===4?0:1;
+ bplay.style.display=(n===2)?'':'none';
  notes.innerHTML=NOTES[n]||'';
  try{history.replaceState(null,'','#'+n)}catch(e){}
 }
-const next=()=>go(cur+1),prev=()=>go(cur-1);
+const bar=document.getElementById('bar'),bplay=document.getElementById('bplay');
+bar.addEventListener('click',e=>e.stopPropagation());
+const toggleFs=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bfirst').onclick=()=>go(0);
+document.getElementById('blast').onclick=()=>go(LAST);
+document.getElementById('bfs').onclick=toggleFs;
+bplay.onclick=()=>{if(cur===2)runSeq()};
+const next=()=>{if(seq)return;if(cur===2&&!seqDone){runSeq();return}go(cur+1)},prev=()=>{if(seq)return;go(cur-1)};
 addEventListener('keydown',e=>{
  const k=e.key;
+ if(seq){e.preventDefault();if(k==='Escape'){seq.cancel=true;seqDone=true}seq.skip&&seq.skip();return}
  if(clip.classList.contains('on')){e.preventDefault();closeClip();return}
  if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();next()}
  else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();prev()}
  else if(k==='Home')go(0);else if(k==='End')go(LAST);
- else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+ else if(k==='f'||k==='F'){toggleFs()}
+ else if((k==='p'||k==='P')&&cur===2)runSeq();
  else if(k==='n'||k==='N'){notes.classList.toggle('on')}
  else if(k==='1'&&cur===2)document.querySelectorAll('.poster')[0].click();
  else if(k==='2'&&cur===2)document.querySelectorAll('.poster')[1].click();
