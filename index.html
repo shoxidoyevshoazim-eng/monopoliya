@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>SHO STUDIYA · Monopoliya</title>
+<meta name="claude:search" content="Cinematic slide presentation set in a luxury movie theater: red velvet curtains, a glowing screen, film posters, an intro video, and slides explaining monopoly pricing with a ticket-price table and a demand, marginal revenue and marginal cost chart. Navigate with arrow keys or a presentation clicker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="media/fonts/fonts.css">
+<style>
+:root{--gold:#E3B55B;--gold2:#f6d98f;--vel:#7A0F1E;--vel2:#B3122E;--txt:#F4F1EC;--mut:#b9b0c2;--red:#ff4d63}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;color:var(--txt);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.disp{font-family:"Bebas Neue","Oswald",Impact,"Arial Narrow",sans-serif;letter-spacing:.04em;font-weight:400}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#050407}
+.L{position:absolute;inset:0;pointer-events:none}
+
+/* ---------- ZAL ---------- */
+.hall{background:
+ radial-gradient(ellipse 22% 14% at 18% 0%,rgba(255,214,150,.13),transparent 70%),
+ radial-gradient(ellipse 22% 14% at 82% 0%,rgba(255,214,150,.13),transparent 70%),
+ radial-gradient(ellipse 70% 62% at 50% 42%,#1f1626 0%,#0e0a13 55%,#050407 100%)}
+.floorglow{background:radial-gradient(ellipse 45% 14% at 50% 82%,rgba(255,232,190,.16),transparent 70%)}
+.beam{clip-path:polygon(453px 0,1467px 0,1720px 150px,1720px 840px,200px 840px,200px 150px);
+ background:radial-gradient(ellipse 62% 95% at 50% 0%,rgba(255,238,210,.20),rgba(255,238,210,.06) 55%,transparent 85%);
+ mix-blend-mode:screen;animation:flick 5s infinite}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.92}50%{opacity:.8}53%{opacity:.95}}
+#dust{position:absolute;left:0;top:0;width:1920px;height:1080px}
+
+/* ---------- EKRAN ---------- */
+:root{--sx:200px;--sy:150px;--sw:1520px;--sh:690px}
+#bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s,background-image 0s}
+.img #bg{opacity:1}
+.img .hall,.img .floorglow,.img .beam,.img .curt,.img #pel,.img #seats{display:none}
+.img .screen{clip-path:polygon(0 0,100% 186px,100% 791px,0 100%);border:0;border-radius:2px;background:radial-gradient(ellipse at 50% 35%,rgba(34,24,42,.93),rgba(12,9,18,.95));box-shadow:0 0 60px rgba(255,236,205,.25)}
+#seats{display:none}
+.img .vig{background:linear-gradient(180deg,transparent 84%,rgba(0,0,0,.92) 97%),radial-gradient(ellipse 85% 85% at 50% 45%,transparent 60%,rgba(0,0,0,.55) 100%)}
+/* ===== SHRIFTLAR: avvalgi ishlaringizdagi (Sho Studiya) uslub: Cinzel + Cormorant + Manrope + Pinyon Script ===== */
+body{font-family:Manrope,Inter,"Segoe UI",system-ui,sans-serif}
+h1,h2,.emblem .e1,.poster .pt,.poster .num,.master,.col h3,#cnt{font-family:Cinzel,"Cormorant Garamond",Georgia,serif!important}
+h1{font-size:88px;letter-spacing:.05em;line-height:1.08}
+h2{font-size:60px;letter-spacing:.04em}
+.big3{font-size:130px!important}
+.emblem .e1{font-size:112px;letter-spacing:.14em}
+.emblem .e1.script{font-family:'Pinyon Script',cursive!important;font-size:240px;letter-spacing:0;line-height:1.1}
+.poster .pt{font-size:23px;letter-spacing:.01em;line-height:1.15}
+.poster .num{font-size:110px;line-height:.85}
+.master{font-size:54px;letter-spacing:.08em}
+.card .n,.cc .v{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:700}
+.card .n{font-size:70px}.cc .v{font-size:58px}
+.col h3{font-size:36px;letter-spacing:.08em}
+#cnt{font-size:22px}
+.kicker{font-family:Cinzel,serif;letter-spacing:.45em}
+.sub,.fact,.callout,.def,.chk,.hint{font-family:"Cormorant Garamond",Manrope,serif;font-weight:600}
+.sub{font-size:44px}.callout{font-size:46px}.fact{font-size:36px}.def{font-size:36px}.def b{font-size:40px}.chk{font-size:32px}.hint{font-size:30px}
+.tb{font-family:Manrope,sans-serif}
+.poster .pt{display:inline-block;white-space:nowrap}
+.poster>div:nth-child(2){text-align:center}
+/* ===== YANGI ZAL: zamonaviy premium kino zal (parda, o‘rindiq, siluet yo‘q) ===== */
+.curt,#pel,#seats,.beam,.floorglow{display:none!important}
+.img #room,.img .hall{display:none}
+#bg{display:block!important}
+.img.show-emb .screen{opacity:0}
+/* kino zal hissi: ekran nuri, qorong‘i chetlar, yengil proyektor titrashi */
+.img .slide{zoom:var(--zm,1)}
+.img .screen{animation:scrlight 6s ease-in-out infinite}
+@keyframes scrlight{0%,100%{filter:brightness(1)}42%{filter:brightness(.97)}45%{filter:brightness(1.06)}48%{filter:brightness(.98)}}
+.img .vig{z-index:9}
+.screen{transition:opacity 1s}
+.img .emblem .e1{filter:drop-shadow(0 6px 30px #000)}
+.hall{background:#030204}
+#room{z-index:0}
+:root{--pa:.93}
+.img .screen{border:0!important;background:radial-gradient(ellipse at 50% 35%,rgba(34,24,42,var(--pa)),rgba(12,9,18,var(--pa)))!important;box-shadow:0 0 80px rgba(0,0,0,.5)!important}
+.screen,.img .screen{clip-path:none;left:var(--sx);top:var(--sy);width:var(--sw);height:var(--sh);border:1px solid rgba(255,225,170,.35);border-radius:3px;
+ background:radial-gradient(ellipse at 50% 30%,#2b2034 0%,#17101f 62%,#0d0812 100%);
+ box-shadow:0 0 140px rgba(255,214,150,.30),0 0 420px rgba(255,180,110,.18),inset 0 0 120px rgba(0,0,0,.5)}
+.emblem{top:350px;z-index:4}
+.emblem .e1{font-size:160px}
+#clip{position:absolute;inset:0;z-index:35;background:#000;display:none}
+#clip.on{display:block}
+#clip video{width:100%;height:100%;object-fit:contain}
+#clip b{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:30px;color:#f6d98f;text-shadow:0 2px 10px #000;pointer-events:none}`n#clip span{position:absolute;right:30px;top:22px;font-size:24px;color:rgba(255,255,255,.55);letter-spacing:.1em}
+.screen{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);height:var(--sh);border-radius:5px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 35%,#2a1e33 0%,#17101e 60%,#0e0913 100%);
+ border:3px solid rgba(227,181,91,.38);
+ box-shadow:0 0 90px rgba(255,236,205,.20),0 0 360px rgba(227,181,91,.14),inset 0 0 140px rgba(0,0,0,.55)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 35%,rgba(255,240,215,.05) 50%,transparent 65%);
+ background-size:250% 100%;animation:sweep 9s linear infinite}
+@keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
+
+.slide{position:absolute;inset:0;padding:48px 84px;display:flex;flex-direction:column;justify-content:center;
+ opacity:0;visibility:hidden;filter:blur(10px);transform:scale(1.035);
+ transition:opacity .9s ease,filter .9s ease,transform .9s ease,visibility 0s .9s}
+.slide.act{opacity:1;visibility:visible;filter:none;transform:none;transition:opacity .9s ease .15s,filter .9s ease .15s,transform .9s ease .15s,visibility 0s}
+.c{align-items:center;text-align:center}
+.act [data-a]{animation:up .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.16s + .45s)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+h1,h2{font-family:"Bebas Neue","Oswald",Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.045em;line-height:1;
+ background:linear-gradient(180deg,#fff3cf,#E3B55B 55%,#a97a2c);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 4px 18px rgba(227,181,91,.25))}
+h1{font-size:128px;line-height:.98}
+h2{font-size:84px;margin-bottom:26px}
+.kicker{font-size:26px;letter-spacing:.5em;color:var(--gold);margin-bottom:26px;text-transform:uppercase}
+.rule{width:420px;height:2px;margin:34px auto 28px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sub{font-size:38px;color:var(--txt)}
+.small{font-size:24px;color:var(--mut);margin-top:14px}
+p,li{font-size:34px;line-height:1.35}
+.hint{font-size:26px;color:var(--mut);margin:-8px 0 22px}
+.g{color:var(--gold)}.r{color:var(--red)}
+.row{display:flex;gap:56px;align-items:center;width:100%}
+.row>.tx{flex:1}
+#ch10 .chart{width:610px}
+.poster{height:410px!important}
+.chart{width:690px;height:auto;flex:none;filter:drop-shadow(0 0 30px rgba(0,0,0,.5))}
+
+/* afishalar */
+.posters{display:flex;gap:84px;justify-content:center}
+.pw{display:flex;flex-direction:column;align-items:center;gap:14px}
+.poster{position:relative;width:292px;height:438px;border-radius:10px;border:2px solid rgba(227,181,91,.75);cursor:pointer;overflow:hidden;
+ display:flex;flex-direction:column;justify-content:space-between;padding:20px 20px 24px;text-align:center;
+ box-shadow:0 18px 50px rgba(0,0,0,.6);transition:transform .35s,box-shadow .35s}
+.poster:hover{transform:translateY(-8px) scale(1.03)}
+.poster.play{box-shadow:0 0 0 3px var(--gold),0 0 70px rgba(227,181,91,.55);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.poster::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.22),transparent 38%,rgba(0,0,0,.35));pointer-events:none}
+.poster .num{font-family:"Bebas Neue",Impact,sans-serif;font-size:150px;line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.85);text-align:left}
+.poster .pt{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:44px;line-height:.95;letter-spacing:.02em;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.poster .pg{font-size:20px;letter-spacing:.35em;margin-top:10px;opacity:.9}
+.p1{background:linear-gradient(165deg,#ffb23d 0%,#e2531c 48%,#0f4a3a 100%);color:#fff}
+.p2{background:linear-gradient(165deg,#c2182f 0%,#561020 50%,#0a2b1c 100%);color:#fff}
+.p3{background:linear-gradient(165deg,#e3f1ff 0%,#6a98cc 50%,#13233f 100%);color:#0b1830}
+.p3 .num{-webkit-text-stroke-color:rgba(11,24,48,.7)}.p3 .pt{text-shadow:0 2px 12px rgba(255,255,255,.4)}
+.eq{position:absolute;left:0;right:0;bottom:6px;height:26px;display:none;gap:5px;justify-content:center;align-items:flex-end}
+.poster.play .eq{display:flex}
+.eq i{width:7px;background:#fff;border-radius:2px;animation:eq .7s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.1s}.eq i:nth-child(5){animation-delay:.4s}
+@keyframes eq{from{height:4px}to{height:24px}}
+.vote{display:flex;align-items:center;gap:14px}
+.vote button{font:600 20px Inter,"Segoe UI",sans-serif;color:var(--gold);background:rgba(122,15,30,.55);border:1px solid var(--gold);border-radius:30px;padding:7px 20px;cursor:pointer}
+.vote button:hover{background:var(--vel2);color:#fff}
+.vote b{font-size:34px;min-width:34px;color:#fff}
+
+/* 3-slayd */
+.big3{font-size:170px}
+.master{font-family:"Bebas Neue",Impact,sans-serif;font-size:76px;letter-spacing:.06em;color:#fff;text-shadow:0 0 40px rgba(255,77,99,.8)}
+.glowtxt{animation:gl 2.2s ease-in-out infinite}
+@keyframes gl{50%{text-shadow:0 0 70px rgba(255,77,99,1),0 0 18px rgba(255,160,170,.7)}}
+
+/* 4 belgi */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%}
+.card{display:flex;gap:22px;align-items:center;padding:20px 26px;border-radius:14px;
+ background:linear-gradient(135deg,rgba(122,15,30,.55),rgba(30,14,28,.55));border:1px solid rgba(227,181,91,.35)}
+.card .n{font-family:"Bebas Neue",Impact,sans-serif;font-size:76px;color:var(--gold);line-height:1}
+.card b{display:block;font-size:31px;margin-bottom:4px}
+.card span{font-size:24px;color:var(--mut);line-height:1.25;display:block}
+
+/* jadval */
+.tb{border-collapse:collapse;width:100%;font-size:35px;margin-top:2px}
+.tb th{font-size:23px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;padding:8px 12px;border-bottom:2px solid rgba(227,181,91,.5);text-align:right}
+.tb td{padding:7px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.08)}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb tr.best td{background:linear-gradient(90deg,rgba(227,181,91,.28),rgba(227,181,91,.1));color:#fff;font-weight:700;border-bottom-color:var(--gold)}
+.tb tr.best td:last-child{color:var(--gold2)}
+.callout{margin-top:20px;font-size:38px;text-align:center}
+
+/* MR=MC */
+.chk{font-size:29px;padding:14px 20px;border-radius:12px;margin-top:14px;line-height:1.3}
+.chk.ok{background:rgba(70,180,110,.14);border-left:5px solid #5fd18a}
+.chk.no{background:rgba(255,77,99,.13);border-left:5px solid var(--red)}
+.def{font-size:30px;margin:8px 0}.def b{color:var(--gold);font-size:34px}
+
+/* solishtirish */
+.cmp{display:flex;flex-direction:column;gap:18px;flex:1}
+.cc{padding:22px 28px;border-radius:14px;border:1px solid rgba(227,181,91,.35);background:linear-gradient(135deg,rgba(40,24,50,.8),rgba(20,12,28,.8))}
+.cc.m{background:linear-gradient(135deg,rgba(122,15,30,.7),rgba(40,12,28,.8));border-color:var(--gold)}
+.cc h3{font-size:24px;letter-spacing:.25em;color:var(--gold);font-weight:600;text-transform:uppercase}
+.cc .v{font-family:"Bebas Neue",Impact,sans-serif;font-size:66px;letter-spacing:.04em;line-height:1.05}
+.chips{display:flex;gap:16px}
+.chip{flex:1;text-align:center;padding:14px;border-radius:40px;background:rgba(227,181,91,.14);border:1px solid var(--gold);font-size:29px;color:var(--gold2)}
+
+/* diskriminatsiya / davlat */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%}
+.three .card{flex-direction:column;text-align:center;gap:8px;padding:28px 20px}
+.three .card .n{font-size:62px}
+.fact{margin-top:26px;padding:18px 28px;border-radius:14px;background:rgba(227,181,91,.12);border:1px dashed var(--gold);font-size:30px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%}
+.col{padding:24px 30px;border-radius:14px;background:linear-gradient(135deg,rgba(40,24,50,.8),rgba(20,12,28,.8));border:1px solid rgba(227,181,91,.3)}
+.col h3{font-family:"Bebas Neue",Impact,sans-serif;font-size:48px;letter-spacing:.06em;font-weight:400;margin-bottom:10px}
+.col li{font-size:29px;margin-left:26px;margin-bottom:8px}
+.law{margin-top:22px;font-size:25px;color:var(--mut);text-align:center}
+
+/* ---------- PARDALAR ---------- */
+.curt{position:absolute;top:0;bottom:0;width:50%;
+ background:
+  linear-gradient(180deg,rgba(0,0,0,.6),transparent 22%,transparent 72%,rgba(0,0,0,.55)),
+  repeating-linear-gradient(90deg,#4a0812 0,#8f1226 18px,#c4182f 30px,#8a1124 44px,#450710 60px,#5e0b18 78px);
+ transition:transform 3s cubic-bezier(.62,0,.22,1),clip-path 3s cubic-bezier(.62,0,.22,1);z-index:5}
+.curt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;background:repeating-linear-gradient(90deg,#E3B55B 0 3px,#7d5d22 3px 6px)}
+#cl{left:0;box-shadow:30px 0 60px rgba(0,0,0,.65);clip-path:polygon(0 0,100% 0,100% 55%,100% 80%,100% 100%,0 100%)}
+#cr{right:0;box-shadow:-30px 0 60px rgba(0,0,0,.65);clip-path:polygon(0 0,100% 0,100% 100%,100% 100%,100% 100%,0 100%);
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 80%,0 55%)}
+.open #cl{transform:translateX(-82%);clip-path:polygon(0 0,100% 0,100% 50%,88% 76%,78% 100%,0 100%)}
+.open #cr{transform:translateX(82%);clip-path:polygon(0 0,100% 0,100% 100%,22% 100%,12% 76%,0 50%)}
+#pel{position:absolute;left:0;top:0;width:1920px;height:170px;z-index:7;filter:drop-shadow(0 14px 22px rgba(0,0,0,.7))}
+.emblem{position:absolute;left:0;right:0;top:360px;text-align:center;z-index:6;transition:opacity 1.6s;opacity:0}
+.show-emb .emblem{opacity:1}
+.emblem .e1{font-family:"Bebas Neue",Impact,sans-serif;font-size:150px;letter-spacing:.12em;line-height:1;
+ background:linear-gradient(180deg,#fff3cf,#E3B55B 55%,#a97a2c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(0,0,0,.7))}
+.emblem .e2{font-size:30px;color:#f6e3b0;letter-spacing:.3em;text-transform:uppercase;margin-top:18px;text-shadow:0 2px 14px #000}
+.emblem .star{width:140px;height:2px;margin:24px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+#seats{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:8;pointer-events:none}
+.vig{z-index:9;background:radial-gradient(ellipse 80% 80% at 50% 45%,transparent 55%,rgba(0,0,0,.72) 100%)}
+.grain{z-index:10;opacity:.08;mix-blend-mode:overlay;animation:gr .6s steps(4) infinite;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes gr{0%{background-position:0 0}25%{background-position:-60px 40px}50%{background-position:40px -70px}75%{background-position:-30px -20px}100%{background-position:0 0}}
+
+/* video */
+#s4{position:absolute;inset:0;z-index:30;background:#000;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+#s4.act{opacity:1;visibility:visible;transition:opacity 1.2s,visibility 0s}
+#s4 video{width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
+
+/* UI */
+#cnt{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:40;font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.35em;color:rgba(227,181,91,.6);font-size:26px;transition:opacity .6s}
+#nav{position:absolute;bottom:18px;z-index:41;width:64px;height:64px;border-radius:50%;border:1px solid rgba(227,181,91,.5);background:rgba(0,0,0,.4);
+ color:var(--gold);font-size:30px;cursor:pointer;opacity:.0;transition:opacity .3s}
+.nb{position:absolute;bottom:18px;z-index:41;width:64px;height:64px;border-radius:50%;border:1px solid rgba(227,181,91,.5);background:rgba(0,0,0,.5);color:var(--gold);font-size:30px;cursor:pointer;opacity:.18;transition:opacity .3s}
+.nb:hover{opacity:1}
+#prev{left:30px}#next{right:30px}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:99;background:rgba(10,8,14,.96);border-top:2px solid var(--gold);color:#f4f1ec;padding:16px 28px;font-size:20px;line-height:1.45;display:none}
+#notes.on{display:block}
+#notes b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="L hall"></div>
+ <svg id="room" class="L" viewBox="0 0 1920 1080"></svg>
+ <div class="L floorglow"></div>
+
+ <div class="L" id="bg"></div>
+ <div class="screen" id="screen">
+  <!-- 1 -->
+  <section class="slide c" id="s1">
+   <div class="kicker" data-a>Sho Studiya prezents</div>
+   <h1 data-a>Kino zaliga<br>xush kelibsiz!</h1>
+   <div class="rule" data-a></div>
+   <p class="sub" data-a>Bugun birga kino tanlaymiz.</p>
+   <p class="small" data-a>Shoazim Furqatovich · BHMK 25-01 · Mikroiqtisodiyot</p>
+  </section>
+  <!-- 2 -->
+  <section class="slide c" id="s2">
+   <h2 data-a>Qaysi filmni ko‘ramiz?</h2>
+   <p class="hint" data-a>Afishani bosing — film boshlanadi</p>
+   <div class="posters">
+    <div class="pw" data-a><div class="poster p1" data-snd="madagaskar"><div class="num">1</div><div><div class="pt">MADAGASKAR</div><div class="pg">MULTFILM</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="pw" data-a><div class="poster p2" data-snd="uyda"><div class="num">2</div><div><div class="pt">UYDA<br>YOLG‘IZ</div><div class="pg">FILM</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="pw" data-a><div class="poster p3" data-snd="qish"><div class="num">3</div><div><div class="pt">QISH<br>SONATASI</div><div class="pg">KOREYS SERIALI</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+   </div>
+  </section>
+  <!-- 3 -->
+  <section class="slide c" id="s3">
+   <h1 class="big3" data-a>Lekin…</h1>
+   <p class="sub" style="margin-top:26px" data-a>Bu shahardagi yagona kino zal — <span class="g">meniki</span>.</p>
+   <p class="sub" data-a>Siz monopolist hududidasiz.</p>
+   <div class="master glowtxt" style="margin-top:30px" data-a>FILMNI MEN TANLAYMAN!</div>
+  </section>
+  <!-- 5 -->
+  <section class="slide" id="s5">
+   <div class="kicker" data-a>Ta’rif</div>
+   <h2 data-a>Monopoliya nima?</h2>
+   <p data-a style="font-size:44px">Bozorda <span class="g">bitta sotuvchi</span> bo‘lgan holat.</p>
+   <p data-a style="margin-top:22px;color:var(--mut)"><span class="g">monos</span> — «bitta», <span class="g">poleo</span> — «sotaman»</p>
+   <div class="fact" data-a style="text-align:left;margin-top:34px">🎬 Shahardagi yagona kino zal — <b class="g">monopolist</b>.</div>
+  </section>
+  <!-- 6 -->
+  <section class="slide" id="s6">
+   <h2 data-a>Monopoliyaning 4 belgisi</h2>
+   <div class="cards">
+    <div class="card" data-a><div class="n">01</div><div><b>Yagona sotuvchi</b><span>Bozorda boshqa kino zal yo‘q</span></div></div>
+    <div class="card" data-a><div class="n">02</div><div><b>O‘rnini bosuvchi yo‘q</b><span>Katta ekran va ovozni uyda topolmaysiz</span></div></div>
+    <div class="card" data-a><div class="n">03</div><div><b>Kirish to‘siqlari</b><span>Bino, jihoz, film huquqi — katta sarmoya</span></div></div>
+    <div class="card" data-a><div class="n">04</div><div><b>Narxni o‘zi belgilaydi</b><span>Lekin tomoshabin sonini hisobga oladi</span></div></div>
+   </div>
+  </section>
+  <!-- 7 -->
+  <section class="slide" id="s7">
+   <div class="row">
+    <div class="tx">
+     <h2 data-a>Chipta qimmat —<br>tomoshabin kam</h2>
+     <p data-a>Narx oshsa, talab kamayadi.</p>
+     <p data-a style="margin-top:20px"><b class="g">70 000</b> so‘m → <b>20</b> kishi</p>
+     <p data-a><b class="g">30 000</b> so‘m → <b>100</b> kishi</p>
+    </div>
+    <div id="ch7" data-a></div>
+   </div>
+  </section>
+  <!-- 8 -->
+  <section class="slide" id="s8">
+   <h2 data-a style="margin-bottom:12px">Qaysi narx eng foydali?</h2>
+   <table class="tb" data-a>
+    <thead><tr><th>Narx</th><th>Tomoshabin</th><th>Tushum</th><th>Xarajat</th><th>Foyda</th></tr></thead>
+    <tbody>
+     <tr><td>70 000</td><td>20</td><td>1 400 000</td><td>400 000</td><td>1 000 000</td></tr>
+     <tr><td>60 000</td><td>40</td><td>2 400 000</td><td>800 000</td><td>1 600 000</td></tr>
+     <tr class="best"><td>50 000</td><td>60</td><td>3 000 000</td><td>1 200 000</td><td>1 800 000</td></tr>
+     <tr><td>40 000</td><td>80</td><td>3 200 000</td><td>1 600 000</td><td>1 600 000</td></tr>
+     <tr><td>30 000</td><td>100</td><td>3 000 000</td><td>2 000 000</td><td>1 000 000</td></tr>
+    </tbody>
+   </table>
+   <div class="callout" data-a>Eng yaxshi tanlov: <b class="g">50 000 so‘m</b> va <b class="g">60 tomoshabin</b></div>
+  </section>
+  <!-- 9 -->
+  <section class="slide" id="s9">
+   <div class="row">
+    <div class="tx">
+     <h2 data-a style="margin-bottom:14px">Qoida: MR = MC</h2>
+     <div class="def" data-a><b>MR</b> — yana 1 tomoshabin keltirgan pul</div>
+     <div class="def" data-a><b>MC</b> — yana 1 tomoshabinga ketgan xarajat</div>
+     <div class="chk ok" data-a>40 → 60 kishi: MR <b>30 000</b> &gt; MC <b>20 000</b> — davom etamiz</div>
+     <div class="chk no" data-a>60 → 80 kishi: MR <b>10 000</b> &lt; MC <b>20 000</b> — to‘xtaymiz</div>
+    </div>
+    <div id="ch9" data-a></div>
+   </div>
+  </section>
+  <!-- 10 -->
+  <section class="slide" id="s10">
+   <h2 data-a style="margin-bottom:16px">Raqobat va monopoliya</h2>
+   <div class="row">
+    <div id="ch10" data-a></div>
+    <div class="cmp">
+     <div class="cc" data-a><h3>Raqobat (bir nechta kino zal)</h3><div class="v">20 000 so‘m · 120 kishi</div></div>
+     <div class="cc m" data-a><h3>Monopoliya</h3><div class="v g">50 000 so‘m · 60 kishi</div></div>
+     <div class="chips" data-a><div class="chip">Chipta <b>2,5×</b> qimmat</div><div class="chip">Tomoshabin <b>2×</b> kam</div></div>
+    </div>
+   </div>
+  </section>
+  <!-- 11 -->
+  <section class="slide" id="s11">
+   <h2 data-a>Narx diskriminatsiyasi</h2>
+   <p data-a style="margin:-10px 0 22px;color:var(--mut);font-size:29px">Bir xil kino — turli odamga turli narx</p>
+   <div class="three">
+    <div class="card" data-a><div class="n">01</div><b>Talabalar chegirmasi</b></div>
+    <div class="card" data-a><div class="n">02</div><b>Ertalab arzon,<br>kechqurun qimmat</b></div>
+    <div class="card" data-a><div class="n">03</div><b>Oldindan olingan<br>chipta arzon</b></div>
+   </div>
+   <div class="fact" data-a>🍿 Qiziq fakt: popkorn ham monopoliya — uni zalga tashqaridan olib kirib bo‘lmaydi.</div>
+  </section>
+  <!-- 12 -->
+  <section class="slide" id="s12">
+   <h2 data-a>Davlat nazorati</h2>
+   <div class="two">
+    <div class="col" data-a><h3 class="r">Monopoliya zarari</h3><ul><li>Narx baland</li><li>Tanlov yo‘q</li><li>Sifatga rag‘bat past</li></ul></div>
+    <div class="col" data-a><h3 class="g">Davlat choralari</h3><ul><li>Narxni tartibga solish</li><li>Yashirin kelishuvni taqiqlash</li><li>Yangi korxonalarga yo‘l ochish</li></ul></div>
+   </div>
+   <p class="law" data-a>O‘zbekistonda: «Raqobat to‘g‘risida»gi Qonun · Raqobatni rivojlantirish va iste’molchilar huquqlarini himoya qilish qo‘mitasi</p>
+  </section>
+  <!-- 13 -->
+  <section class="slide c" id="s13">
+   <div class="kicker" data-a>Xulosa</div>
+   <h1 data-a style="font-size:112px">MR = MC</h1>
+   <div class="rule" data-a></div>
+   <p data-a style="font-size:38px;max-width:1150px">Monopolist narxni <span class="g">eng ko‘p foyda</span> beradigan nuqtada belgilaydi.</p>
+   <p data-a style="font-size:38px;margin-top:14px;max-width:1150px">Raqobat qancha kuchli bo‘lsa, chipta shuncha <span class="g">arzon</span>.</p>
+  </section>
+ </div>
+
+ <div class="L beam"></div>
+ <canvas id="dust" width="1920" height="1080"></canvas>
+
+ <div class="curt" id="cl"></div><div class="curt" id="cr"></div>
+ <svg id="pel" viewBox="0 0 1920 170"></svg>
+ <div class="emblem" id="emb"><div class="e1" id="e1">SHO STUDIYA</div><div class="star"></div><div class="e2" id="e2">Boshlash uchun bosing  ▶</div></div>
+
+ <svg id="seats" viewBox="0 0 1920 1080"></svg>
+ <div class="L vig"></div>
+
+ <!-- video -->
+ <section id="s4"><video id="vid" src="media/kirish.mp4" preload="auto" playsinline></video></section>
+
+ <div id="clip"><video id="clipv" playsinline></video><span>Yopish: istalgan tugma · Esc</span><b id="clipmsg"></b></div>
+ <div id="cnt"></div>
+ <button class="nb" id="prev" title="Orqaga">‹</button>
+ <button class="nb" id="next" title="Oldinga">›</button>
+ <div class="L grain"></div>
+</div>
+
+<audio id="a_madagaskar" src="media/madagaskar.mp3" preload="auto"></audio>
+<audio id="a_uyda" src="media/uyda.mp3" preload="auto"></audio>
+<audio id="a_qish" src="media/qish.mp3" preload="auto"></audio>
+<div id="notes"></div>
+
+<script>
+/* ---------- masshtab ---------- */
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);
+ stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* ---------- pelmet ---------- */
+(function(){
+ const N=8,W=240;let d='M0 0H1920V78';
+ for(let i=N-1;i>=0;i--){d+=` Q${i*W+W/2} ${i%2?150:166} ${i*W} 78`;}
+ d+='Z';
+ let tas='';
+ for(let i=1;i<N;i++){tas+=`<circle cx="${i*W}" cy="80" r="7" fill="#E3B55B"/><path d="M${i*W} 86v26" stroke="#E3B55B" stroke-width="3"/><circle cx="${i*W}" cy="116" r="6" fill="#a97a2c"/>`;}
+ document.getElementById('pel').innerHTML=`
+ <defs>
+  <linearGradient id="pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d040a"/><stop offset=".6" stop-color="#8d1124"/><stop offset="1" stop-color="#4a0812"/></linearGradient>
+  <pattern id="pf" width="34" height="10" patternUnits="userSpaceOnUse"><rect width="34" height="10" fill="none"/><rect width="14" height="10" fill="rgba(0,0,0,.28)"/><rect x="20" width="6" height="10" fill="rgba(255,120,140,.16)"/></pattern>
+  <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d98f"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+ </defs>
+ <path d="${d}" fill="url(#pv)"/><path d="${d}" fill="url(#pf)"/>
+ <path d="${d}" fill="none" stroke="url(#gd)" stroke-width="5"/>
+ <rect x="0" y="0" width="1920" height="16" fill="url(#gd)"/>
+ <rect x="0" y="16" width="1920" height="4" fill="rgba(0,0,0,.5)"/>${tas}`;
+})();
+
+/* ---------- o'rindiqlar ---------- */
+(function(){
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const rows=[{y:872,w:96,h:110,c:'#43121f',n:21,hd:.30},{y:930,w:128,h:140,c:'#340d17',n:15,hd:.32},{y:998,w:178,h:190,c:'#240810',n:11,hd:.34},{y:1080,w:262,h:260,c:'#12040a',n:7,hd:0}];
+ let defs='',body='';
+ rows.forEach((r,k)=>{
+  defs+=`<linearGradient id="sg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${r.c}"/><stop offset=".25" stop-color="${r.c}"/><stop offset="1" stop-color="#050205"/></linearGradient>`;
+  const gap=1920/r.n;
+  for(let i=-1;i<=r.n;i++){
+   const cx=(i+.5)*gap+(k%2?gap*.25:0),x=cx-r.w/2;
+   body+=`<path d="M${x} ${r.y+r.h}V${r.y+r.w*.2}Q${x} ${r.y} ${x+r.w*.2} ${r.y}H${x+r.w*.8}Q${x+r.w} ${r.y} ${x+r.w} ${r.y+r.w*.2}V${r.y+r.h}Z" fill="url(#sg${k})" stroke="rgba(227,181,91,.28)" stroke-width="2"/>`;
+   if(false&&rnd()<r.hd){   /* tomoshabin siluetlari o‘chirildi — tomoshabinlar kursdoshlar */
+    const hr=r.w*.17,hy=r.y-hr*.2,ox=(rnd()-.5)*r.w*.2;
+    body+=`<ellipse cx="${cx+ox}" cy="${hy+hr*2.9}" rx="${r.w*.34}" ry="${hr*1.6}" fill="#040204"/><circle cx="${cx+ox}" cy="${hy}" r="${hr}" fill="#040204"/>`;
+   }
+  }
+ });
+ document.getElementById('seats').innerHTML=`<defs>${defs}</defs>${body}
+  <rect x="0" y="840" width="1920" height="240" fill="url(#fade)"/>
+  <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.55)"/></linearGradient></defs>`;
+})();
+
+/* ---------- yangi zal (perspektiva: devor, shift, pol, LED chiziqlar) ---------- */
+(function(){
+ const N=12,sq=t=>t*t;
+ const xs=[...Array(N+1)].map((_,k)=>200-200*sq((N-k)/N));     // chap devor chiziqlari (ekranga yaqin zich)
+ const ys=[...Array(N+1)].map((_,k)=>150-150*sq((N-k)/N));     // shift
+ const fy=[...Array(N+1)].map((_,k)=>840+240*sq(k/N));          // pol
+ let s=`<defs>
+  <linearGradient id="wl" gradientUnits="userSpaceOnUse" x1="0" x2="200"><stop offset="0" stop-color="#060406"/><stop offset=".65" stop-color="#2a1d14"/><stop offset="1" stop-color="#8a6238"/></linearGradient>
+  <linearGradient id="wr" gradientUnits="userSpaceOnUse" x1="1920" x2="1720"><stop offset="0" stop-color="#060406"/><stop offset=".65" stop-color="#2a1d14"/><stop offset="1" stop-color="#8a6238"/></linearGradient>
+  <linearGradient id="cl2" gradientUnits="userSpaceOnUse" y1="0" y2="150"><stop offset="0" stop-color="#030203"/><stop offset=".7" stop-color="#1c140e"/><stop offset="1" stop-color="#6b4a2a"/></linearGradient>
+  <linearGradient id="fl" gradientUnits="userSpaceOnUse" y1="1080" y2="840"><stop offset="0" stop-color="#050304"/><stop offset=".6" stop-color="#1d130f"/><stop offset="1" stop-color="#7a5430"/></linearGradient>
+  <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+  <radialGradient id="spill" cx="960" cy="840" r="900" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 840) scale(1 .28) translate(-960 -840)"><stop offset="0" stop-color="rgba(255,225,170,.55)"/><stop offset="1" stop-color="rgba(255,225,170,0)"/></radialGradient>
+ </defs>`;
+ // devorlar, shift, pol
+ s+=`<polygon points="0,0 200,150 200,840 0,1080" fill="url(#wl)"/>`;
+ s+=`<polygon points="1920,0 1720,150 1720,840 1920,1080" fill="url(#wr)"/>`;
+ s+=`<polygon points="0,0 1920,0 1720,150 200,150" fill="url(#cl2)"/>`;
+ s+=`<polygon points="0,1080 1920,1080 1720,840 200,840" fill="url(#fl)"/>`;
+ // akustik panellar (devor): navbat bilan yorug‘/qorong‘i
+ for(let k=0;k<N;k++){
+  const a=xs[k],b=xs[k+1],t=(x)=>.75*x,bt=(x)=>1080-1.2*x;
+  const op=(k%2?.10:.0)+.02;
+  s+=`<polygon points="${a},${t(a)} ${b},${t(b)} ${b},${bt(b)} ${a},${bt(a)}" fill="rgba(0,0,0,${k%2?.0:.35})"/>`;
+  s+=`<polygon points="${1920-a},${t(a)} ${1920-b},${t(b)} ${1920-b},${bt(b)} ${1920-a},${bt(a)}" fill="rgba(0,0,0,${k%2?.0:.35})"/>`;
+  s+=`<line x1="${a}" y1="${t(a)}" x2="${a}" y2="${bt(a)}" stroke="rgba(255,225,170,.10)"/><line x1="${1920-a}" y1="${t(a)}" x2="${1920-a}" y2="${bt(a)}" stroke="rgba(255,225,170,.10)"/>`;
+ }
+ // shift panellari
+ for(let k=0;k<N;k++){const y=ys[k];s+=`<line x1="${1.3333*y}" y1="${y}" x2="${1920-1.3333*y}" y2="${y}" stroke="rgba(255,225,170,.09)"/>`}
+ // pol chiziqlari (gilam tikuvlari)
+ for(let k=1;k<N;k++){const y=fy[k],x=200-200*(y-840)/240;s+=`<line x1="${x}" y1="${y}" x2="${1920-x}" y2="${y}" stroke="rgba(255,200,140,.05)"/>`}
+ // LED chiziqlar (oltin): shift–devor, pol–devor, shift markazi
+ const led=(x1,y1,x2,y2,w=3,o=.9)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffd48a" stroke-width="${w*3}" opacity="${o*.55}" filter="url(#gl)"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff1cf" stroke-width="${w*.6}" opacity="${o}"/>`;
+ s+=led(0,0,200,150)+led(1920,0,1720,150)+led(0,1080,200,840)+led(1920,1080,1720,840);
+ [480,960,1440].forEach(x=>{s+=led(x,0,200+x*.7917,150,2,.75)});
+ // pol yo‘laklari (o‘tish yo‘lakchasi chiroqlari)
+ [[560,1080,700,840],[1360,1080,1220,840]].forEach(a=>{s+=led(...a,2,.6)});
+ // ekran yorug‘ligi polga va devorlarga tushadi
+ s+=`<rect x="0" y="780" width="1920" height="300" fill="url(#spill)"/>`;
+ document.getElementById('room').innerHTML=s;
+})();
+
+/* ---------- chang ---------- */
+(function(){
+ const c=document.getElementById('dust'),x=c.getContext('2d');
+ const P=[...Array(70)].map(()=>({x:300+Math.random()*1320,y:Math.random()*860,r:.8+Math.random()*2,vx:(Math.random()-.5)*.25,vy:.1+Math.random()*.3,a:Math.random()*6.28}));
+ (function loop(){x.clearRect(0,0,1920,1080);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.a+=.02;if(p.y>860){p.y=-10;p.x=500+Math.random()*920}
+   x.fillStyle=`rgba(255,240,212,${.12+.28*Math.abs(Math.sin(p.a))})`;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();}
+  requestAnimationFrame(loop);})();
+})();
+
+/* ---------- grafik (SVG) ---------- */
+function chart(o){
+ const X=q=>70+q*4,Y=p=>390-p*4;
+ let s=`<svg viewBox="0 0 660 440" class="chart">`;
+ for(let p=0;p<=80;p+=20){s+=`<line x1="${X(0)}" x2="${X(140)}" y1="${Y(p)}" y2="${Y(p)}" stroke="rgba(255,255,255,${p?0.1:0.5})"/><text x="60" y="${Y(p)+7}" fill="#b9b0c2" font-size="19" text-anchor="end">${p}</text>`;}
+ for(let q=0;q<=140;q+=20){s+=`<text x="${X(q)}" y="418" fill="#b9b0c2" font-size="19" text-anchor="middle">${q}</text>`;}
+ s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Y(0)}" y2="${Y(88)}" stroke="rgba(255,255,255,.5)"/>
+ <text x="${X(0)+8}" y="22" fill="#b9b0c2" font-size="18">Narx, ming so‘m</text>
+ <text x="${X(140)}" y="438" fill="#b9b0c2" font-size="18" text-anchor="end">Tomoshabin soni</text>`;
+ const ln=(x1,y1,x2,y2,col,w,dash)=>`<path class="ln" pathLength="1" d="M${X(x1)} ${Y(y1)}L${X(x2)} ${Y(y2)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+ const dot=(q,p,col,r=9)=>`<circle cx="${X(q)}" cy="${Y(p)}" r="${r}" fill="${col}" stroke="#0e0913" stroke-width="3"/>`;
+ const dash=(x1,y1,x2,y2,col)=>`<path d="M${X(x1)} ${Y(y1)}L${X(x2)} ${Y(y2)}" stroke="${col}" stroke-width="2.5" stroke-dasharray="7 7" fill="none"/>`;
+ s+=ln(0,80,140,10,'#E3B55B',5);
+ s+=`<text x="${X(112)}" y="${Y(31)}" fill="#E3B55B" font-size="25" font-weight="700">Talab (D)</text>`;
+ if(o.mr){
+  s+=ln(0,80,80,0,'#ff4d63',5);
+  s+=`<text x="${X(8)}" y="${Y(22)}" fill="#ff4d63" font-size="25" font-weight="700" transform="rotate(46 ${X(8)} ${Y(22)})">MR</text>`;
+  s+=ln(0,20,140,20,'#F4F1EC',4,'3 9');
+  s+=`<text x="${X(100)}" y="${Y(20)-10}" fill="#F4F1EC" font-size="25" font-weight="700">MC = 20</text>`;
+ }
+ if(o.pts){[[20,70],[40,60],[60,50],[80,40],[100,30]].forEach(([q,p])=>{s+=dot(q,p,'#E3B55B',8)+`<text x="${X(q)+12}" y="${Y(p)-12}" fill="#F4F1EC" font-size="20">${p}</text>`;});}
+ if(o.mono){
+  s+=dash(60,0,60,50,'#E3B55B')+dash(0,50,60,50,'#E3B55B');
+  s+=dot(60,20,'#fff',9)+dot(60,50,'#E3B55B',11);
+  s+=`<text x="${X(60)+16}" y="${Y(50)-14}" fill="#f6d98f" font-size="23" font-weight="700">50 · 60</text>`;
+ }
+ if(o.comp){
+  s+=dash(120,0,120,20,'#6fe0b4');s+=dot(120,20,'#6fe0b4',11);
+  s+=`<text x="${X(120)-6}" y="${Y(20)+34}" fill="#6fe0b4" font-size="23" font-weight="700" text-anchor="middle">20 · 120</text>`;
+ }
+ return s+'</svg>';
+}
+document.getElementById('ch7').innerHTML=chart({pts:true});
+document.getElementById('ch9').innerHTML=chart({mr:true,mono:true});
+document.getElementById('ch10').innerHTML=chart({mr:true,mono:true,comp:true});
+
+/* ---------- slaydlar ---------- */
+const NOTES={
+ 0:'Pardalar yopiq. Boshlash uchun bosing — pardalar ochiladi.',
+ 1:'<b>Kirish.</b> «Sho Studiya kino zaliga xush kelibsiz! Bugun birga kino tanlaymiz.»',
+ 2:'<b>Ovoz berish.</b> Afishani bosing — soundtrek chalinadi (Madagaskar, Uyda yolg‘iz, Qish sonatasi). Kursdoshlar qo‘l ko‘tarib ovoz beradi.',
+ 3:'<b>Burilish.</b> «Lekin bu shahardagi yagona kino zal — meniki. Siz monopolist hududidasiz, filmni men tanlayman!» Keyin kirish videosi.',
+ 4:'<b>Kirish videosi</b> (1:14). Videoni bosib to‘xtatish/davom ettirish mumkin. Tugagach «MONOPOLIYA — Narxni kim belgilaydi?» turib qoladi.',
+ 5:'<b>Ta’rif.</b> Monopoliya — bozorda bitta sotuvchi. Yunoncha: monos — bitta, poleo — sotaman. Misol: shahardagi yagona kino zal.',
+ 6:'<b>4 belgi.</b> 1) yagona sotuvchi; 2) o‘rnini bosuvchi yo‘q (uyda katta ekran va zal ovozi yo‘q); 3) kirish to‘siqlari: bino, jihoz, film huquqi; 4) narxni o‘zi belgilaydi, lekin narx oshsa tomoshabin kamayishini hisobga oladi.',
+ 7:'<b>Talab.</b> Narx 70 000 bo‘lsa 20 kishi, 30 000 bo‘lsa 100 kishi keladi. Narx tushsa tomoshabin ko‘payadi — talab egri chizig‘i pastga qarab yo‘nalgan.',
+ 8:'<b>Jadval.</b> Har tomoshabinga xarajat 20 000. Tushum = narx × son. Foyda = tushum − xarajat. Foyda eng ko‘p (1 800 000) 50 000 so‘m va 60 tomoshabinda. Past narxda tomoshabin ko‘p, lekin foyda kam; baland narxda aksincha.',
+ 9:'<b>MR = MC.</b> 60 000 → 50 000 so‘m: yangi 20 kishi +1 000 000 keltiradi, lekin eski 40 kishi 10 000 so‘mdan kam to‘laydi (−400 000). Jami +600 000, ya’ni har qo‘shimcha tomoshabinga 30 000 (bu narxdan kam). MC = 20 000, shuning uchun foydali. 60 → 80 kishi: tushum +200 000, xarajat +400 000 — zarar. Grafikda MR va MC kesishgan joy Q = 60, narx talab chizig‘idan olinadi: 50 000.',
+ 10:'<b>Raqobat bilan taqqos.</b> Raqobatda narx MC ga teng: 20 000 so‘m va 120 kishi. Monopoliyada 50 000 so‘m va 60 kishi: chipta 2,5 baravar qimmat, tomoshabin 2 baravar kam. Yo‘qotilgan 60 tomoshabin — jamiyat uchun zarar.',
+ 11:'<b>Narx diskriminatsiyasi.</b> Monopolist turli guruhga turli narx qo‘yib, foydani oshiradi: talabalar chegirmasi, ertalabki seans arzon va kechki qimmat, oldindan olingan chipta arzon. Qiziq fakt: popkorn ham monopoliya — uni tashqaridan olib kirib bo‘lmaydi.',
+ 12:'<b>Davlat nazorati.</b> Zarari: narx baland, tanlov yo‘q, sifatga rag‘bat past. Choralar: narxni tartibga solish, yashirin kelishuvni taqiqlash, yangi korxonalarga yo‘l ochish. O‘zbekistonda «Raqobat to‘g‘risida»gi Qonun va Raqobatni rivojlantirish va iste’molchilar huquqlarini himoya qilish qo‘mitasi.',
+ 13:'<b>Xulosa.</b> Monopolist narxni eng ko‘p foyda beradigan nuqtada (MR = MC) belgilaydi. Raqobat qancha kuchli bo‘lsa, chipta shuncha arzon. Keyingi bosishda pardalar yopiladi.',
+ 14:'<b>Seans tugadi.</b> Rahmat!'
+};
+const slides=[];for(let i=1;i<=13;i++)slides.push(document.getElementById('s'+i));
+slides.forEach(s=>s.querySelectorAll('[data-a]').forEach((e,i)=>e.style.setProperty('--i',i)));
+const stg=stage,vid=document.getElementById('vid'),cnt=document.getElementById('cnt'),e2=document.getElementById('e2'),notes=document.getElementById('notes');
+const auds={madagaskar:document.getElementById('a_madagaskar'),uyda:document.getElementById('a_uyda'),qish:document.getElementById('a_qish')};
+function stopAudio(){Object.values(auds).forEach(a=>{a.pause();a.currentTime=0});document.querySelectorAll('.poster').forEach(p=>p.classList.remove('play'))}
+const clip=document.getElementById('clip'),clipv=document.getElementById('clipv');
+function closeClip(){clipv.onerror=null;clipv.onended=null;clip.classList.remove('on');clipv.pause();clipv.removeAttribute('src');try{clipv.load()}catch(e){}}
+function playAudioOnly(p){const a=auds[p.dataset.snd];stopAudio();a.play().catch(()=>{});p.classList.add('play');a.onended=()=>p.classList.remove('play')}
+document.querySelectorAll('.poster').forEach(p=>p.addEventListener('click',()=>{
+ stopAudio();
+ const url='media/'+p.dataset.snd+'.mp4',msg=document.getElementById('clipmsg');let tried=false;
+ msg.textContent='Yuklanmoqda…';
+ clipv.onplaying=()=>{msg.textContent=''};
+ clipv.onended=closeClip;
+ clipv.onerror=async()=>{
+  if(tried){msg.textContent='Video ochilmadi (kod '+(clipv.error&&clipv.error.code)+'). Musiqa chalinadi.';setTimeout(()=>{closeClip();playAudioOnly(p)},2200);return}
+  tried=true;   // 2-urinish: faylni o‘zimiz yuklab, blob sifatida ochamiz
+  try{const r=await fetch(url);if(!r.ok)throw 0;clipv.src=URL.createObjectURL(await r.blob());clipv.play().catch(()=>{})}
+  catch(e){msg.textContent='Bu film uchun video yo‘q. Musiqa chalinadi.';setTimeout(()=>{closeClip();playAudioOnly(p)},1500)}
+ };
+ clipv.controls=true;clipv.src=url;clip.classList.add('on');clipv.play().catch(()=>{});
+}));
+clip.addEventListener('click',closeClip);
+/* fon rasmlari: media/bg1.jpg … bg13.jpg (har slayd uchun) yoki umumiy media/bg.jpg */
+const bgEl=document.getElementById('bg');
+/* ekran joyi rasm ichida (1344×756 koordinatada): [x0,y0,x1,y1] */
+const SCREENS={'bg.jpg':[327,153,1018,553],'bg3.jpg':[333,203,1011,562]};
+const PANEL_A={'bg3.jpg':.58};
+let bgNow='';
+function setBg(n){
+ const tryList=[`bg${n}.jpg`,'bg.jpg'];
+ (function t(i){
+  if(i>=tryList.length){stg.classList.remove('img');['--sx','--sy','--sw','--sh','--pa','--zm'].forEach(v=>stg.style.removeProperty(v));bgNow='';return}
+  const f=tryList[i];
+  const im=new Image();
+  im.onload=()=>{
+   if(f===bgNow){stg.classList.add('img');return}
+   bgEl.style.opacity=0;
+   setTimeout(()=>{
+    bgNow=f;bgEl.style.backgroundImage=`url(media/${f})`;
+    const sc=SCREENS[f];
+    if(sc){ // ekranni 1480 px kenglikka kattalashtirib, markazga qo‘yamiz
+     const TW=1300,k=1920/1344,sw=(sc[2]-sc[0])*k,z=TW/sw,h=(sc[3]-sc[1])*k*z;
+     stg.style.setProperty('--zm',TW/1520);
+     const cx=(sc[0]+sc[2])/2*k*z,cy=(sc[1]+sc[3])/2*k*z;
+     bgEl.style.backgroundSize=`${1920*z}px ${1080*z}px`;
+     bgEl.style.backgroundPosition=`${960-cx}px ${540-cy}px`;
+     stg.style.setProperty('--sx',(960-TW/2)+'px');stg.style.setProperty('--sw',TW+'px');
+     stg.style.setProperty('--sh',h+'px');stg.style.setProperty('--sy',(540-h/2)+'px');
+     stg.style.setProperty('--pa',PANEL_A[f]||.93);
+    }else{bgEl.style.backgroundSize='cover';bgEl.style.backgroundPosition='center'}
+    stg.classList.add('img');bgEl.style.opacity='';
+   },bgNow?450:0);
+  };
+  im.onerror=()=>t(i+1);im.src='media/'+f;
+ })(0);
+}
+
+vid.addEventListener('click',()=>vid.paused?vid.play():vid.pause());
+
+const LAST=14;let cur=-1;
+function go(n){
+ n=Math.max(0,Math.min(LAST,n));if(n===cur)return;
+ stopAudio();closeClip();cur=n;setBg(n);
+ slides.forEach((s,i)=>s.classList.toggle('act',i===n-1));
+ if(n===4){vid.currentTime=0;vid.play().catch(()=>{})}else{vid.pause()}
+ const closed=(n===0||n===LAST);
+ stg.classList.toggle('open',!closed);
+ stg.classList.toggle('show-emb',closed);
+ if(closed){const e1=document.getElementById('e1');e2.textContent=n===0?'Boshlash uchun bosing  ▶':'Seans tugadi · SHO STUDIYA';e1.textContent=n===0?'SHO STUDIYA':'Rahmat!';e1.classList.toggle('script',n!==0)}
+ cnt.textContent=(n>=1&&n<=13)?String(n).padStart(2,'0')+'  /  13':'';
+ cnt.style.opacity=n===4?0:1;
+ notes.innerHTML=NOTES[n]||'';
+ try{history.replaceState(null,'','#'+n)}catch(e){}
+}
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+addEventListener('keydown',e=>{
+ const k=e.key;
+ if(clip.classList.contains('on')){e.preventDefault();closeClip();return}
+ if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home')go(0);else if(k==='End')go(LAST);
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+ else if(k==='n'||k==='N'){notes.classList.toggle('on')}
+ else if(k==='1'&&cur===2)document.querySelectorAll('.poster')[0].click();
+ else if(k==='2'&&cur===2)document.querySelectorAll('.poster')[1].click();
+ else if(k==='3'&&cur===2)document.querySelectorAll('.poster')[2].click();
+});
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)d<0?next():prev();tx=null});
+/* pardada turgan paytda istalgan bosish — ochadi */
+stage.addEventListener('click',e=>{if(cur===0||cur===LAST&&false)next()});
+function fitPosters(){document.querySelectorAll('.poster .pt').forEach(e=>{e.style.fontSize='';let s=parseFloat(getComputedStyle(e).fontSize);const av=e.closest('.poster').clientWidth-44;let n=0;while(e.offsetWidth>av&&s>12&&n++<60){s-=1;e.style.fontSize=s+'px'}});const all=[...document.querySelectorAll('.poster .pt')],m=Math.min(...all.map(e=>parseFloat(getComputedStyle(e).fontSize)));all.forEach(e=>e.style.fontSize=m+'px')}
+document.fonts&&document.fonts.ready.then(fitPosters);addEventListener('load',fitPosters);
+const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h);
+</script>
+</body>
+</html>
