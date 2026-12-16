@@ -862,6 +862,7 @@ function go(n){
  if(n!==4&&!seq){stg.classList.remove('playing','lite')}
  if(n===4){stg.classList.add('lite');vid.currentTime=0;introT=setTimeout(()=>{if(cur===4){stg.classList.add('playing');vid.play().catch(()=>{})}},2500)}else{vid.pause()}   // ekran to‘liq paydo bo‘ladi, orqa fon o‘chadi (qotmaydi), keyin video boshlanadi   // video sekin paydo bo‘ladi, keyin boshlanadi
  if(n===LAST){stg.classList.add('lite');gvid.currentTime=0;introT=setTimeout(()=>{if(cur===LAST){stg.classList.add('playing');gvid.play().catch(()=>{})}},2500)}
+ if(n===0)stg.classList.add('curclose');
  const closed=(n===0);
  stg.classList.toggle('open',!closed);
  stg.classList.toggle('show-emb',closed);stg.classList.toggle('t0',n===0);stg.classList.remove('tz');e2.style.display=(n===0)?'none':'';
@@ -879,7 +880,7 @@ document.getElementById('bfirst').onclick=()=>go(0);
 document.getElementById('blast').onclick=()=>go(LAST);
 document.getElementById('bfs').onclick=toggleFs;
 bplay.onclick=()=>{if(cur===2)runSeq()};
-const next=()=>{if(seq)return;if(cur===LAST){clearTimeout(curT);clearTimeout(introT);gvid.pause();stage.classList.remove('playing');stage.classList.add('curclose');return}if(cur===2&&!seqDone){runSeq();return}go(cur+1)},prev=()=>{if(seq)return;go(cur===5?3:cur-1)};   // orqaga qaytganda kirish videosi qayta boshlanmaydi: 5 → 3
+const next=()=>{if(seq)return;if(cur===0&&stage.classList.contains('curclose')){openCurtain();return}if(cur===LAST){clearTimeout(curT);clearTimeout(introT);gvid.pause();stage.classList.remove('playing');stage.classList.add('curclose');return}if(cur===2&&!seqDone){runSeq();return}go(cur+1)},prev=()=>{if(seq)return;go(cur===5?3:cur-1)};   // orqaga qaytganda kirish videosi qayta boshlanmaydi: 5 → 3
 addEventListener('keydown',e=>{
  const k=e.key;
  if(seq){e.preventDefault();if(k==='Escape'){seq.cancel=true;seqDone=true}seq.skip&&seq.skip();return}
@@ -899,9 +900,13 @@ let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
 addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)d<0?next():prev();tx=null});
 /* pardada turgan paytda istalgan bosish — ochadi */
 stage.addEventListener('click',e=>{if(cur===0||cur===LAST&&false)next()});
+function openCurtain(){stage.classList.remove('t0');void stage.offsetWidth;stage.classList.add('t0');stage.classList.remove('curclose')}
 function fitPosters(){document.querySelectorAll('.poster .pt').forEach(e=>{e.style.fontSize='';let s=parseFloat(getComputedStyle(e).fontSize);const av=e.closest('.poster').clientWidth-44;let n=0;while(e.offsetWidth>av&&s>12&&n++<60){s-=1;e.style.fontSize=s+'px'}});const all=[...document.querySelectorAll('.poster .pt')],m=Math.min(...all.map(e=>parseFloat(getComputedStyle(e).fontSize)));all.forEach(e=>e.style.fontSize=m+'px')}
 document.fonts&&document.fonts.ready.then(fitPosters);addEventListener('load',fitPosters);
-const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h);
+const h=parseInt(location.hash.slice(1));
+const curs=[...document.querySelectorAll('.cur')];curs.forEach(c=>c.style.transition='none');
+go(isNaN(h)?0:h);
+void stage.offsetWidth;curs.forEach(c=>c.style.transition='');
 </script>
 </body>
 </html>
