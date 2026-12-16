@@ -664,7 +664,7 @@ document.getElementById('ch9').innerHTML=chart({mr:true,mono:true});
 const NOTES={
  0:'Pardalar yopiq. Boshlash uchun bosing — pardalar ochiladi.',
  1:'<b>Kirish.</b> «Sho Studiya kino zaliga xush kelibsiz! Bugun birga kino tanlaymiz.»',
- 2:'<b>Filmlar.</b> «▶ Filmlarni boshlash» yoki P tugmasi: afishalar ketma-ket kattalashib sahnaga aylanadi va film boshlanadi (Madagaskar → Uyda yolg‘iz → Qish sonatasi). Film paytida istalgan tugma — keyingisiga, Esc — to‘xtatadi. Filmlar tugagach slayd o‘zi o‘tmaydi: o‘quvchilar tanlaydi, keyin o‘zingiz o‘tasiz.',
+ 2:'<b>Filmlar.</b> «▶ Filmlarni boshlash» yoki P tugmasi: afishalar ketma-ket kattalashib sahnaga aylanadi va film boshlanadi (Madagaskar → Uyda yolg‘iz → Qish sonatasi). Film paytida oldinga tugmasi — keyingisiga, orqaga tugmasi — oldingisiga, Esc — to‘xtatadi. Filmlar tugagach slayd o‘zi o‘tmaydi: o‘quvchilar tanlaydi, keyin o‘zingiz o‘tasiz.',
  3:'<b>Burilish.</b> «Lekin bu shahardagi yagona kino zal — meniki. Siz monopolist hududidasiz, filmni men tanlayman!» Keyin kirish videosi.',
  4:'<b>Kirish videosi</b> (56 soniya). Videoni bosib to‘xtatish/davom ettirish mumkin. Tugagach «MONOPOLIYA — Narxni kim belgilaydi?» turib qoladi.',
  5:'<b>Ta’rif va 4 belgi.</b> Monopoliya — bozorda bitta sotuvchi (monos — bitta, poleo — sotaman). Misol: shahardagi yagona kino zal. Belgilar: 1) yagona sotuvchi; 2) o‘rnini bosuvchi yo‘q (uyda katta ekran va zal ovozi yo‘q); 3) kirish to‘siqlari: bino, jihoz, film huquqi; 4) narxni o‘zi belgilaydi, lekin narx oshsa tomoshabin kamayishini hisobga oladi.',
@@ -829,14 +829,16 @@ async function playFilm(p){
  await anim(c,[{clipPath:big,opacity:1},{opacity:1,offset:.7},{clipPath:small,opacity:0}],2800);
  c.remove();
 }
+function seqBack(){if(!seq)return;if(seq.i>0)seq.back=seq.i-1;else{seq.back=null;seqDone=false;seq.restart=true}seq.cancel=true;seq.skip&&seq.skip()}
 async function runSeq(){
  if(seq)return;seq={cancel:false,skip:null};stopAudio();stage.classList.add('lite');
  const btn=document.getElementById('playall'),ps=[...document.querySelectorAll('.poster:not(.zc)')];
  btn.style.visibility='hidden';
- try{for(const p of ps){if(seq.cancel)break;await playFilm(p);if(!seq.cancel)await waitMs(1100)}}catch(e){console.error(e)}
+ try{for(let i=0;i<ps.length;i++){if(seq.cancel)break;seq.i=i;await playFilm(ps[i]);if(!seq.cancel)await waitMs(1100);
+   if(seq.back!=null){i=seq.back-1;seq.back=null;seq.cancel=false}}}catch(e){console.error(e)}
  const cancelled=seq.cancel;
  document.querySelectorAll('.zc').forEach(z=>z.remove());
- closeClip();stopAudio();btn.style.visibility='';seq=null;seqDone=true;stage.classList.remove('lite','playing','vplay','ui');
+ closeClip();stopAudio();btn.style.visibility='';seqDone=!seq.restart;seq=null;stage.classList.remove('lite','playing','vplay','ui');
  /* uchala film tugagach slayd o‘zi o‘tmaydi — o‘quvchilar tanlaydi, keyingisiga o‘zingiz pult bilan o‘tasiz */
 }
 document.getElementById('playall').addEventListener('click',runSeq);
@@ -880,10 +882,11 @@ document.getElementById('bfirst').onclick=()=>go(0);
 document.getElementById('blast').onclick=()=>go(LAST);
 document.getElementById('bfs').onclick=toggleFs;
 bplay.onclick=()=>{if(cur===2)runSeq()};
-const next=()=>{if(seq)return;if(cur===0&&stage.classList.contains('curclose')){openCurtain();return}if(cur===LAST){clearTimeout(curT);clearTimeout(introT);gvid.pause();stage.classList.remove('playing');stage.classList.add('curclose');return}if(cur===2&&!seqDone){runSeq();return}go(cur+1)},prev=()=>{if(seq)return;go(cur===5?3:cur-1)};   // orqaga qaytganda kirish videosi qayta boshlanmaydi: 5 → 3
+const next=()=>{if(seq)return;if(cur===0&&stage.classList.contains('curclose')){openCurtain();return}if(cur===LAST){clearTimeout(curT);clearTimeout(introT);gvid.pause();stage.classList.remove('playing');stage.classList.add('curclose');return}if(cur===2&&!seqDone){runSeq();return}go(cur+1)},prev=()=>{if(seq){seqBack();return}if(cur===0){stage.classList.add('curclose');return}go(cur-1)};   // orqaga qaytganda kirish videosi qayta boshlanmaydi: 5 → 3
 addEventListener('keydown',e=>{
  const k=e.key;
- if(seq){e.preventDefault();if(k==='Escape'){seq.cancel=true;seqDone=true}seq.skip&&seq.skip();return}
+ if(seq){e.preventDefault();if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){if(!e.repeat)seqBack();return}
+  if(k==='Escape'){seq.cancel=true;seqDone=true}seq.skip&&seq.skip();return}
  if(clip.classList.contains('on')){e.preventDefault();closeClip();return}
  if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();next()}
  else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();prev()}
